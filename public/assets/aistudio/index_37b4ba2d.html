@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Aventuras de Kuko | Canal Infantil y Cuaderno de Actividades Preescolar</title>
+  <!-- Google Fonts: Fredoka (títulos redondeados infantiles) & Nunito (lectura amigable) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            kuko: {
+              cream: '#FFFDF7',
+              warm: '#F7F1E1',
+              fur: '#C7926A',
+              furDark: '#A8744E',
+              natyPink: '#F6A6B2',
+              natyStraw: '#F5E1B5',
+              natyHair: '#B88255',
+              sky: '#7CC4F2',
+              skyDark: '#3D8ED6',
+              mint: '#8ED13B',
+              sun: '#F7D84A',
+              capibara: '#B97E49',
+              dino: '#2E86E5',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 25px -5px rgba(199, 146, 106, 0.16), 0 8px 10px -6px rgba(199, 146, 106, 0.1)',
+            'bubbly': '0 6px 0 rgba(0,0,0,0.12)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #4A3B32;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Patrón sutil de fondo tipo libro de cuentos */
+    .storybook-bg {
+      background-image: radial-gradient(#E8DCC8 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    /* Animación flotante suave para ilustraciones */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    /* Botones con relieve táctil infantil */
+    .btn-bubbly {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-bubbly:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bubbly:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    }
+    /* Cartas del juego de memoria */
+    .memory-card-inner {
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .memory-card.flipped .memory-card-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-front, .memory-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .memory-back {
+      transform: rotateY(180deg);
+    }
+  
+    #print-area { display: none; }
+    @media print {
+      @page { margin: 12mm; }
+      body > *:not(#print-area) { display: none !important; }
+      body { background: #fff !important; }
+      #print-area { display: block; text-align: center; }
+      #print-area img { width: 100%; height: 200mm; object-fit: contain; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-kuko-natyPink selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) EN LUGAR DE ALERT()                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVEGACIÓN SUPERIOR CÁLIDA Y AMIGABLE                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-amber-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Ilustrado -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F7F1E1] to-[#F6A6B2]/40 border-2 border-[#C7926A] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden" id="nav-logo-icon">
+            <!-- Ilustración frontal de Kuko inyectada por JS -->
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl sm:text-2xl text-[#6D4730] tracking-tight block leading-none">
+              Las Aventuras de <span class="text-[#E05A78]">Kuko</span>
+            </span>
+            <span class="hidden sm:block text-xs font-bold text-[#8ED13B] tracking-wide uppercase">Mundo Preescolar &amp; Cuaderno Digital</span>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 font-bold text-[15px] text-[#5C4538]">
+          <a href="#inicio" class="hover:text-[#E05A78] transition-colors">Inicio</a>
+          <a href="#videos" class="hover:text-[#3D8ED6] transition-colors">Videos</a>
+          <a href="#personajes" class="hover:text-[#8ED13B] transition-colors">Personajes</a>
+          <a href="#cuaderno" class="hover:text-[#C7926A] transition-colors flex items-center gap-1">
+            Cuaderno
+            <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full uppercase">Demo</span>
+          </a>
+          <a href="#tienda" class="hover:text-[#E05A78] transition-colors">Tienda</a>
+        </nav>
+
+        <!-- Botón Acceso Papás + Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <a href="#cuaderno" class="btn-bubbly bg-[#3D8ED6] hover:bg-[#2E7BC2] text-white font-display font-semibold text-sm sm:text-base px-4 py-2.5 rounded-2xl shadow-bubbly flex items-center gap-2">
+            <span>👨‍👩‍👧</span>
+            <span class="hidden sm:inline">Acceso Papás / Portal</span>
+            <span class="sm:hidden">Portal</span>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[#6D4730]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-amber-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#inicio" class="block px-4 py-2.5 rounded-xl font-bold text-[#5C4538] hover:bg-amber-50">🏠 Inicio</a>
+      <a href="#videos" class="block px-4 py-2.5 rounded-xl font-bold text-[#5C4538] hover:bg-sky-50">🎬 Videos y Aventuras</a>
+      <a href="#personajes" class="block px-4 py-2.5 rounded-xl font-bold text-[#5C4538] hover:bg-lime-50">🧸 Personajes (30)</a>
+      <a href="#cuaderno" class="block px-4 py-2.5 rounded-xl font-bold text-[#5C4538] hover:bg-amber-50">📓 Cuaderno Digital (Demo)</a>
+      <a href="#tienda" class="block px-4 py-2.5 rounded-xl font-bold text-[#5C4538] hover:bg-rose-50">🎁 Tienda / Paquetes</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SECCIÓN HERO (PORTADA CON KUKO Y NATY)                             -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative storybook-bg pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+    <!-- Decoraciones de fondo pastel -->
+    <div class="absolute -top-12 -left-12 w-56 h-56 bg-[#F6A6B2]/25 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-16 w-72 h-72 bg-[#7CC4F2]/25 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-[#8ED13B]/20 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Columna Texto Hero -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white border-2 border-[#F6A6B2] px-4 py-1.5 rounded-full shadow-sm">
+            <span class="text-lg">✨</span>
+            <span class="font-display font-semibold text-sm text-[#D14D6B]">Canal Infantil en YouTube &amp; Plataforma Preescolar</span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] text-[#563826] leading-[1.12]">
+            ¡Aprende, juega y explora con <span class="text-[#C7926A] underline decoration-[#F7D84A] decoration-wavy underline-offset-4">Kuko</span> y <span class="text-[#E05A78]">Naty</span>!
+          </h1>
+
+          <p class="text-lg sm:text-xl text-[#6B5446] font-semibold leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            El hogar oficial de <strong class="text-[#563826]">Las Aventuras de Kuko</strong>. Acompaña a nuestro tierno conejito de peluche, a su inseparable amiga Naty y a toda su pandilla en videos educativos y en <strong class="text-[#3D8ED6]">El Cuaderno de Actividades</strong> para niños de nivel preescolar.
+          </p>
+
+          <!-- Píldoras de áreas educativas -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1">
+            <span class="bg-amber-100/90 text-amber-900 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🔤 Vocales y Letras</span>
+            <span class="bg-sky-100/90 text-sky-900 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🇬🇧 Inglés y 🇫🇷 Francés</span>
+            <span class="bg-lime-100/90 text-lime-900 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">🎨 Plastilina, Legos y Memoria</span>
+          </div>
+        </div>
+
+        <!-- Columna Ilustración Hero (Kuko y Naty + Tira de Amigos) -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-xl animate-float">
+            <div class="bg-gradient-to-b from-[#BCE5FF] via-[#E5F6FF] to-[#DDF5B8] rounded-[2.5rem] p-4 sm:p-5 border-4 border-[#4A2E1B] shadow-soft">
+              <div id="hero-scene-container" class="relative w-full rounded-[1.8rem] overflow-hidden bg-gradient-to-b from-[#9AD8FA] via-[#E7F7FF] to-[#98DC4A] pt-12 pb-4 px-2 sm:px-4 border-2 border-[#4A2E1B]">
+                <!-- Burbuja de diálogo y selector de vista Frontal / Ficha Original -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 mb-2 relative z-10">
+                  <div class="bg-white/95 border-2 border-[#4A2E1B] px-3.5 py-1 rounded-full shadow-sm">
+                    <span id="hero-speech-bubble" class="font-display font-bold text-xs sm:text-sm text-[#563826]">
+                      ¡Toca un personaje para saludarlo! 🐰👧
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Protagonistas Destacados: Kuko (0.55 m) y Naty (1.00 m) -->
+                <div id="hero-protagonists-stage" class="grid grid-cols-2 gap-3 items-end pt-2 pb-3 relative z-10">
+                  <button type="button" onclick="sayHeroHello('naty')" class="group flex flex-col items-center focus:outline-none bg-white/75 hover:bg-white/95 rounded-2xl p-2 border-2 border-[#4A2E1B] transition-all">
+                    <div id="hero-char-naty" class="w-28 h-32 sm:w-32 sm:h-36 flex items-center justify-center transform group-hover:scale-105 transition-transform"></div>
+                    <span class="bg-[#FAF7F0] text-[#4A2E1B] border border-[#4A2E1B] font-display font-bold text-xs px-3 py-0.5 rounded-full mt-1">
+                      Naty • 1.00 m
+                    </span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('kuko')" class="group flex flex-col items-center focus:outline-none bg-white/75 hover:bg-white/95 rounded-2xl p-2 border-2 border-[#4A2E1B] transition-all">
+                    <div id="hero-char-kuko" class="w-28 h-32 sm:w-32 sm:h-36 flex items-center justify-center transform group-hover:scale-105 transition-transform"></div>
+                    <span class="bg-[#C7926A] text-white border border-[#4A2E1B] font-display font-bold text-xs px-3 py-0.5 rounded-full mt-1">
+                      Kuko • 0.55 m
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Tira de Amigos Peluches -->
+                <div id="hero-friends-strip" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 items-end pt-1 relative z-10">
+                  <button type="button" onclick="sayHeroHello('munequita')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Muñequita">
+                    <div id="hero-char-munequita" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Muñequita</span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('jimjim')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Jimjim (0.55 m)">
+                    <div id="hero-char-jimjim" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Jimjim</span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('pipis')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Pipis (0.45 m)">
+                    <div id="hero-char-pipis" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Pipis</span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('papapo')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Papapo (0.55 m)">
+                    <div id="hero-char-papapo" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Papapo</span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('sunbejita')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Sunbejita (0.45 m)">
+                    <div id="hero-char-sunbejita" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Sunbejita</span>
+                  </button>
+
+                  <button type="button" onclick="sayHeroHello('capibara')" class="group flex flex-col items-center focus:outline-none bg-white/80 rounded-xl p-1 border border-[#4A2E1B]" title="Capibara (0.50 m)">
+                    <div id="hero-char-capibara" class="w-14 h-16 flex items-center justify-center transform group-hover:scale-110 transition-transform"></div>
+                    <span class="font-display font-bold text-[10px] text-[#4A2E1B]">Capibara</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insignia flotante inferior -->
+            <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-white border-2 border-[#8ED13B] px-5 py-2.5 rounded-2xl shadow-md flex items-center gap-3 whitespace-nowrap">
+              <span class="text-2xl">⭐</span>
+              <div class="text-left">
+                <p class="font-display font-bold text-sm text-[#4A3B32] leading-tight">30 Personajes Oficiales &amp; Cuaderno</p>
+                <p class="text-xs text-[#7A6355] font-semibold">Preescolar 3 a 6 años • Idiomas, Valores y Juego</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SECCIÓN VIDEOS Y AVENTURAS DE YOUTUBE                              -->
+  <!-- ===================================================================== -->
+  <section id="videos" class="py-16 sm:py-24 bg-white border-t-2 border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block bg-rose-100 text-[#D14D6B] font-display font-bold text-sm px-4 py-1.5 rounded-full mb-3">
+          🎬 Canal Oficial en YouTube
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#563826] mb-3">
+          Episodios y Aventuras Educativas
+        </h2>
+        <p class="text-[#6B5446] font-semibold text-base sm:text-lg">
+          Explora las historias de Kuko, Naty y sus amigos peluches diseñadas para estimular el lenguaje, los números y los idiomas en edad preescolar.
+        </p>
+      </div>
+
+      <!-- Filtros de Categoría -->
+      <div id="video-filters" class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <!-- Botones inyectados por JS -->
+      </div>
+
+      <!-- Cuadrícula de Episodios -->
+      <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Tarjetas de video inyectadas por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SECCIÓN CONOCE A LOS AMIGOS DE KUKO (ELENCO COMPLETO DE 30)        -->
+  <!-- ===================================================================== -->
+  <section id="personajes" class="py-16 sm:py-24 storybook-bg border-t-2 border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block bg-lime-100 text-[#588C18] font-display font-bold text-sm px-4 py-1.5 rounded-full mb-3">
+          🧸 Elenco Oficial Completo (30 Personajes)
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#563826] mb-3">
+          Conoce a Todos los Amigos de Kuko
+        </h2>
+        <p class="text-[#6B5446] font-semibold text-base sm:text-lg">
+          Explora cada personaje con sus rasgos, accesorios y colores exactos. Toca cualquiera para abrir su ficha 2D o enviarlo directo a la hoja para colorear.
+        </p>
+      </div>
+
+      <!-- Barra de Búsqueda, Toggle Frontal/Ficha y Filtros de Grupo -->
+      <div class="flex flex-col gap-4 mb-8 bg-white/95 p-4 rounded-3xl border-2 border-[#4A2E1B] shadow-sm">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+          <div class="w-full md:w-80 relative">
+            <input type="text" id="character-search-input" placeholder="Buscar personaje (ej. Dino, Naty, Kuko...)" class="w-full pl-9 pr-4 py-2 rounded-xl border-2 border-amber-200 focus:border-[#3D8ED6] focus:outline-none text-sm font-bold text-[#563826]" />
+            <span class="absolute left-3 top-2.5 text-sm">🔍</span>
+          </div>
+          <button type="button" id="gallery-sheet-toggle" onclick="toggleGallerySheetView()" class="w-full md:w-auto btn-bubbly bg-[#F7D84A] hover:bg-[#F5C71A] text-[#4A2E1B] border-2 border-[#4A2E1B] font-display font-bold text-sm px-4 py-2 rounded-xl shadow-bubbly">
+            📋 Ver Ficha Original
+          </button>
+        </div>
+        <div id="character-group-filters" class="flex flex-wrap justify-center gap-2">
+          <!-- Filtros inyectados por JS -->
+        </div>
+      </div>
+
+      <!-- Galería de Personajes -->
+      <div id="characters-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+        <!-- Tarjetas de personajes generadas dinámicamente desde JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. EL CUADERNO DE ACTIVIDADES DE KUKO — PLATAFORMA DINÁMICA PAPÁS     -->
+  <!-- ===================================================================== -->
+  <section id="cuaderno" class="py-16 sm:py-24 bg-white border-t-2 border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado Plataforma -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 bg-gradient-to-r from-[#FFF7E6] via-[#FFF0F3] to-[#EEF8FF] p-6 sm:p-8 rounded-[2rem] border-2 border-amber-200">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1 rounded-full border border-amber-300 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#8ED13B] animate-pulse"></span>
+            <span class="font-display font-bold text-xs text-[#6D4730] uppercase tracking-wider">Demo Interactiva en Vivo</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#563826] mb-2">
+            El Cuaderno de Actividades de Kuko
+          </h2>
+          <p class="text-[#6B5446] font-semibold text-base sm:text-lg">
+            Plataforma dinámica donde los papás organizan las actividades diarias de sus hijos, practican inglés y francés con audio, juegan memoria y descargan hojas creativas.
+          </p>
+        </div>
+
+        <!-- Marcador de Estrellitas del Niño -->
+        <div class="bg-white px-6 py-4 rounded-2xl border-2 border-[#F7D84A] shadow-sm flex items-center gap-4 self-start lg:self-center">
+          <div class="text-4xl">🌟</div>
+          <div>
+            <p class="text-xs font-extrabold uppercase text-[#8A6D5B]">Estrellitas Ganadas Hoy</p>
+            <div class="flex items-baseline gap-2">
+              <span id="stars-count" class="font-display font-bold text-3xl text-[#E05A78]">0</span>
+              <span id="stars-total" class="font-bold text-sm text-[#8A6D5B]">/ 6 retos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestañas del Portal Interactivo -->
+      <div class="flex flex-wrap gap-2 sm:gap-3 mb-8" role="tablist">
+        <button data-tab="tracker" class="cuaderno-tab active btn-bubbly px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-[#C7926A] text-white shadow-bubbly flex items-center gap-2">
+          <span>📋</span> Control Diario para Papás
+        </button>
+        <button data-tab="idiomas" class="cuaderno-tab btn-bubbly px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-sky-100 text-[#2669A6] hover:bg-sky-200 flex items-center gap-2">
+          <span>🗣️</span> Tablero de Inglés y Francés (Audio)
+        </button>
+        <button data-tab="memoria" class="cuaderno-tab btn-bubbly px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-lime-100 text-[#487512] hover:bg-lime-200 flex items-center gap-2">
+          <span>🧩</span> Juego de Memoria Kuko
+        </button>
+        <button data-tab="creativo" class="cuaderno-tab btn-bubbly px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-rose-100 text-[#B83B56] hover:bg-rose-200 flex items-center gap-2">
+          <span>🎨</span> Reto Plastilina, Legos &amp; Hoja PDF
+        </button>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PESTAÑA 1: CONTROL DE ACTIVIDADES DIARIAS (TRACKER PREESCOLAR)  -->
+      <!-- =============================================================== -->
+      <div id="tab-tracker" class="cuaderno-panel bg-[#FFFDF7] border-2 border-amber-200 rounded-[2rem] p-6 sm:p-8 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Lista de Actividades Diarias -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-[#563826]">Rutina de Aprendizaje del Día</h3>
+                <p class="text-sm font-semibold text-[#7A6355]">Marca o desmarca actividades, agrega nuevas y administra el avance diario de tu hijo.</p>
+              </div>
+              <button id="reset-tracker-btn" class="text-xs font-bold text-[#E05A78] hover:underline self-start sm:self-center">
+                Reiniciar progreso del día
+              </button>
+            </div>
+
+            <!-- Barra de Progreso Animada -->
+            <div class="bg-amber-100/70 p-4 rounded-2xl border border-amber-200">
+              <div class="flex justify-between text-sm font-bold text-[#563826] mb-1.5">
+                <span id="progress-label">¡Comencemos la aventura de hoy!</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="w-full h-4 bg-white rounded-full overflow-hidden p-0.5 border border-amber-200">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-[#F7D84A] via-[#8ED13B] to-[#3D8ED6] rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Contenedor de Items -->
+            <div id="daily-tasks-list" class="space-y-3">
+              <!-- Tareas renderizadas por JS -->
+            </div>
+          </div>
+
+          <!-- Formulario para Agregar Actividad Personalizada por Papás -->
+          <div class="lg:col-span-4">
+            <div class="bg-white border-2 border-sky-200 rounded-3xl p-6 shadow-sm space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl">➕</span>
+                <div>
+                  <h4 class="font-display font-bold text-lg text-[#563826]">Agregar Actividad</h4>
+                  <p class="text-xs font-semibold text-[#7A6355]">Personaliza la rutina de tu hijo</p>
+                </div>
+              </div>
+
+              <form id="add-task-form" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-extrabold uppercase text-[#6B5446] mb-1">Nombre de la actividad</label>
+                  <input type="text" id="new-task-title" required placeholder="Ej. Hacer un caracol con plastilina" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-200 focus:border-[#3D8ED6] focus:outline-none text-sm font-semibold" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold uppercase text-[#6B5446] mb-1">Área Preescolar</label>
+                  <select id="new-task-area" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-200 focus:border-[#3D8ED6] focus:outline-none text-sm font-semibold bg-white">
+                    <option value="Inglés / Francés">🗣️ Idiomas (Inglés / Francés)</option>
+                    <option value="Matemáticas">🔢 Matemáticas y Números</option>
+                    <option value="Lectoescritura">🔤 Vocales y Lectoescritura</option>
+                    <option value="Plastilina / Legos">🎨 Creatividad (Plastilina / Legos)</option>
+                    <option value="Cuentos y Audios">🎧 Cuentos y Audios</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold uppercase text-[#6B5446] mb-1">Guía del Elenco</label>
+                  <select id="new-task-character" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-200 focus:border-[#3D8ED6] focus:outline-none text-sm font-semibold bg-white">
+                    <option value="Kuko">🐰 Kuko</option>
+                    <option value="Naty">👧 Naty</option>
+                    <option value="Capibara">🦫 Capibara (Inglés)</option>
+                    <option value="Conejito">🐇 Conejito (Francés)</option>
+                    <option value="Borreguito">🐑 Borreguito (Números)</option>
+                    <option value="Dino">🦖 Dino (Letras)</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="w-full btn-bubbly bg-[#8ED13B] hover:bg-[#7BBF2A] text-white font-display font-bold py-3 rounded-xl shadow-bubbly">
+                  Guardar en el Cuaderno
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PESTAÑA 2: TABLERO DE IDIOMAS CON AUDIO (INGLÉS Y FRANCÉS)      -->
+      <!-- =============================================================== -->
+      <div id="tab-idiomas" class="cuaderno-panel hidden bg-[#F3FAFF] border-2 border-sky-200 rounded-[2rem] p-6 sm:p-8 shadow-soft">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-2xl text-[#2669A6]">
+              🗣️ Aprendemos Idiomas con Capibara y Conejito
+            </h3>
+            <p class="text-sm sm:text-base font-semibold text-[#556D82]">
+              Toca cada tarjeta para escuchar la pronunciación en <strong>Español</strong>, <strong>Inglés (Capibara)</strong> y <strong>Francés (Conejito)</strong>.
+            </p>
+          </div>
+          <span class="bg-white border border-sky-300 text-sky-800 text-xs font-bold px-4 py-2 rounded-full self-start">
+            🔊 Audio Interactivo Activado
+          </span>
+        </div>
+
+        <div id="language-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tarjetas de idiomas generadas por JS -->
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PESTAÑA 3: JUEGO DE MEMORIA PREESCOLAR                          -->
+      <!-- =============================================================== -->
+      <div id="tab-memoria" class="cuaderno-panel hidden bg-[#F6FCEE] border-2 border-lime-200 rounded-[2rem] p-6 sm:p-8 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-2xl text-[#487512]">
+              🧩 Memoria de los Amigos de Kuko
+            </h3>
+            <p class="text-sm sm:text-base font-semibold text-[#5A6E45]">
+              Encuentra las parejas de peluches para ejercitar la atención y memoria visual.
+            </p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="bg-white px-4 py-2 rounded-xl border border-lime-300 font-bold text-sm text-[#487512]">
+              Intentos: <strong id="memory-moves">0</strong>
+            </span>
+            <button id="restart-memory-btn" class="btn-bubbly bg-[#8ED13B] text-white font-display font-bold text-sm px-4 py-2.5 rounded-xl shadow-bubbly">
+              🔄 Mezclar Cartas
+            </button>
+          </div>
+        </div>
+
+        <div id="memory-board" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+          <!-- Cartas de memoria generadas por JS -->
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- PESTAÑA 4: RETO CREATIVO (PLASTILINA, LEGOS Y HOJA IMPRIMIBLE)  -->
+      <!-- =============================================================== -->
+      <div id="tab-creativo" class="cuaderno-panel hidden bg-[#FFF5F7] border-2 border-rose-200 rounded-[2rem] p-6 sm:p-8 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Retos táctiles -->
+          <div class="lg:col-span-6 space-y-5">
+            <h3 class="font-display font-bold text-2xl text-[#B83B56]">
+              🎨 Talleres Creativos sin Pantallas
+            </h3>
+            <p class="text-sm sm:text-base font-semibold text-[#6E4B53]">
+              El Cuaderno de Kuko equilibra lo digital con actividades motrices finas usando materiales que tienes en casa:
+            </p>
+
+            <div class="space-y-3">
+              <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 flex items-start gap-4">
+                <span class="text-3xl bg-amber-100 p-2.5 rounded-xl">🟡</span>
+                <div>
+                  <h4 class="font-display font-bold text-lg text-[#563826]">Reto de Plastilina: Las Orejitas de Kuko</h4>
+                  <p class="text-sm text-[#6B5446] font-semibold">Moldea una bolita grande para la cabeza y dos óvalos alargados para sus orejitas. ¡Trabaja fuerza en deditos!</p>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 flex items-start gap-4">
+                <span class="text-3xl bg-sky-100 p-2.5 rounded-xl">🧱</span>
+                <div>
+                  <h4 class="font-display font-bold text-lg text-[#563826]">Reto de Legos: La Casita de Dino y Pipis</h4>
+                  <p class="text-sm text-[#6B5446] font-semibold">Construye una torre usando 3 bloques azules y 2 bloques verdes. Cuenta en voz alta en español e inglés.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista previa de Hoja de Trabajo para Colorear (Estilo img/*-linea.png) -->
+          <div class="lg:col-span-6">
+            <div class="bg-white border-2 border-dashed border-[#C7926A] rounded-3xl p-5 text-center shadow-sm">
+              <span class="inline-block bg-amber-100 text-amber-900 font-bold text-xs px-3 py-1 rounded-full mb-2">
+                Generador de Hojas para Colorear • Arte Lineal 2D
+              </span>
+              <h4 class="font-display font-bold text-xl text-[#563826] mb-2">Elige un personaje para imprimir y colorear</h4>
+
+              <!-- Selector de personaje y vocal -->
+              <div class="flex flex-wrap justify-center gap-2 mb-3">
+                <select id="coloring-char-select" class="px-3 py-1.5 rounded-xl border-2 border-amber-200 text-xs sm:text-sm font-bold text-[#563826] bg-[#FFFDF7]">
+                  <!-- Opciones de los 30 personajes llenadas por JS -->
+                </select>
+                <select id="coloring-letter-select" class="px-3 py-1.5 rounded-xl border-2 border-sky-200 text-xs sm:text-sm font-bold text-[#2669A6] bg-[#F3FAFF]">
+                  <option value="A a|A de Amistad">Vocal A a</option>
+                  <option value="E e|E de Elefantito">Vocal E e</option>
+                  <option value="I i|I de Imaginación">Vocal I i</option>
+                  <option value="O o|O de Oso y Dino">Vocal O o</option>
+                  <option value="U u|U de Unicornio">Vocal U u</option>
+                </select>
+              </div>
+
+              <!-- Ilustración dinámica para colorear / referencia -->
+              <div id="coloring-sheet-preview" class="bg-white border-2 border-gray-300 rounded-2xl p-4 mx-auto max-w-md">
+                <!-- Renderizado dinámicamente -->
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="coloring-mode-toggle" onclick="toggleColoringMode()" class="px-4 py-2 rounded-xl border-2 border-[#4A2E1B] bg-sky-100 hover:bg-sky-200 text-[#2669A6] font-display font-bold text-xs sm:text-sm">
+                  Modo: Colorear (Línea)
+                </button>
+                <button id="print-sample-btn" class="btn-bubbly bg-[#C7926A] hover:bg-[#A8744E] text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-bubbly inline-flex items-center gap-2">
+                  <span>🖨️</span> Imprimir Hoja
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. TIENDA Y MEMBRESÍAS (CUADERNO PDF + PASE DIGITAL COMPLETO)         -->
+  <!-- ===================================================================== -->
+  <section id="tienda" class="py-16 sm:py-24 storybook-bg border-t-2 border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block bg-amber-100 text-[#9C6B46] font-display font-bold text-sm px-4 py-1.5 rounded-full mb-3">
+          🎁 Tienda Oficial para Familias y Maestros
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#563826] mb-3">
+          Lleva la Aventura de Kuko a Casa
+        </h2>
+        <p class="text-[#6B5446] font-semibold text-base sm:text-lg">
+          Elige entre nuestro cuaderno imprimible lleno de actividades ilustradas o el Pase Digital Completo con seguimiento diario y audios.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+        
+        <!-- OPCIÓN 1: CUADERNO DE ACTIVIDADES EN PDF (IMPRIMIBLE) -->
+        <div class="bg-white rounded-[2.2rem] p-7 sm:p-9 border-3 border-amber-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-amber-100 text-amber-900 font-display font-bold text-xs uppercase px-3.5 py-1.5 rounded-full">
+                Edición Imprimible PDF
+              </span>
+              <span class="text-3xl">🖍️</span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#563826] mb-2">
+              Cuaderno de Actividades de Kuko (PDF)
+            </h3>
+            <p class="text-[#6B5446] font-semibold text-sm sm:text-base mb-6">
+              Descarga inmediata con más de 60 hojas de trabajo listas para imprimir en casa cuantas veces quieras.
+            </p>
+
+            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-amber-100">
+              <span class="font-display font-bold text-4xl text-[#C7926A]">$149 MXN</span>
+              <span class="text-sm font-bold text-[#8A6D5B]">/ pago único (descarga vitalicia)</span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-base font-semibold text-[#5C4538] mb-8">
+              <li class="flex items-start gap-3">
+                <span class="text-[#8ED13B] font-bold text-lg">✔</span>
+                <span><strong>20 láminas para colorear</strong> en línea limpia de Kuko, Naty, Capibara, Unicornio y todos sus amigos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#8ED13B] font-bold text-lg">✔</span>
+                <span><strong>Vocales y Trazos</strong> (A, E, I, O, U y consonantes iniciales como la M de Gatito Rosa).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#8ED13B] font-bold text-lg">✔</span>
+                <span><strong>Matemáticas Preescolares</strong>: Conteo, sumas visuales y formas geométricas con Borreguito.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#8ED13B] font-bold text-lg">✔</span>
+                <span><strong>Vocabulario ilustrado en Inglés y Francés</strong> + recortables y mini-cuentos ilustrados.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openCheckoutModal('pdf')" class="w-full btn-bubbly bg-[#C7926A] hover:bg-[#A8744E] text-white font-display font-bold text-lg py-4 rounded-2xl shadow-bubbly">
+            Adquirir Cuaderno PDF
+          </button>
+          <button type="button" onclick="openCheckoutModal('pdf')" class="mt-2.5 w-full bg-amber-50 hover:bg-amber-100 text-[#6D4730] border-2 border-amber-300 font-display font-bold text-sm py-2.5 rounded-xl">
+            Reservar Edición PDF
+          </button>
+        </div>
+
+        <!-- OPCIÓN 2: PASE DIGITAL CUADERNO COMPLETO -->
+        <div class="bg-white rounded-[2.2rem] p-7 sm:p-9 border-3 border-[#3D8ED6] shadow-soft flex flex-col justify-between relative">
+          <span class="absolute -top-3.5 right-6 bg-[#3D8ED6] text-white font-display font-bold text-xs uppercase px-4 py-1 rounded-full shadow-sm">
+            ⭐ Acceso Total
+          </span>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-sky-100 text-[#2669A6] font-display font-bold text-xs uppercase px-3.5 py-1.5 rounded-full">
+                Plataforma Digital + PDF
+              </span>
+              <span class="text-3xl">🚀</span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#563826] mb-2">
+              Pase Digital Cuaderno Completo
+            </h3>
+            <p class="text-[#6B5446] font-semibold text-sm sm:text-base mb-6">
+              Acceso completo a la plataforma dinámica para papás, audios trilingües, juegos y actualizaciones mensuales.
+            </p>
+
+            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-sky-100">
+              <span class="font-display font-bold text-4xl text-[#3D8ED6]">$249 MXN</span>
+              <span class="text-sm font-bold text-[#8A6D5B]">/ acceso anual completo</span>
+            </div>
+
+            <ul class="space-y-3 text-sm sm:text-base font-semibold text-[#5C4538] mb-8">
+              <li class="flex items-start gap-3">
+                <span class="text-[#3D8ED6] font-bold text-lg">✔</span>
+                <span><strong>Incluye todo el Cuaderno PDF Imprimible</strong> (+60 hojas descargables).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#3D8ED6] font-bold text-lg">✔</span>
+                <span><strong>Portal de Control Diario para Papás</strong> con seguimiento de estrellas y hábitos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#3D8ED6] font-bold text-lg">✔</span>
+                <span><strong>Tablero Interactivo de Audio</strong> en Español, Inglés y Francés.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#3D8ED6] font-bold text-lg">✔</span>
+                <span><strong>Juegos de Memoria, Retos de Plastilina/Legos</strong> y nuevas actividades cada mes.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openCheckoutModal('pase')" class="w-full btn-bubbly bg-[#3D8ED6] hover:bg-[#2E7BC2] text-white font-display font-bold text-lg py-4 rounded-2xl shadow-bubbly">
+            Obtener Pase Digital Completo
+          </button>
+          <button type="button" onclick="openCheckoutModal('pase')" class="mt-2.5 w-full bg-sky-50 hover:bg-sky-100 text-[#2669A6] border-2 border-sky-300 font-display font-bold text-sm py-2.5 rounded-xl">
+            Reservar Pase Digital
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALES INTERACTIVOS (VIDEO, PERSONAJE Y TIENDA)                      -->
+  <!-- ===================================================================== -->
+  <!-- Modal Video -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('video-modal')">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-4 border-[#4A2E1B] shadow-2xl space-y-4 relative">
+      <button type="button" onclick="closeModal('video-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-[#4A2E1B] font-bold">✕</button>
+      <span id="video-modal-category" class="inline-block bg-rose-100 text-[#D14D6B] text-xs font-extrabold px-3 py-1 rounded-full"></span>
+      <h3 id="video-modal-title" class="font-display font-bold text-2xl text-[#563826]"></h3>
+      <div id="video-modal-screen" class="rounded-2xl border-2 border-[#4A2E1B]/20 p-4 text-center"></div>
+      <p id="video-modal-desc" class="text-sm text-[#6B5446] font-semibold"></p>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+        <p class="text-xs font-extrabold uppercase text-[#9C6B46]">Actividad sugerida en el Cuaderno:</p>
+        <p id="video-modal-activity" class="text-sm font-bold text-[#563826] mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Personaje -->
+  <div id="character-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('character-modal')">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-[#4A2E1B] shadow-2xl relative text-center">
+      <button type="button" onclick="closeModal('character-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-[#4A2E1B] font-bold">✕</button>
+      <div id="character-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout / Tienda -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('checkout-modal')">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-[#4A2E1B] shadow-2xl space-y-4 relative">
+      <button type="button" onclick="closeModal('checkout-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-[#4A2E1B] font-bold">✕</button>
+      <div id="checkout-summary" class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4"></div>
+      <form id="checkout-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-[#6B5446] mb-1">Nombre de Mamá o Papá</label>
+          <input type="text" required placeholder="Ej. Laura Gómez" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-200 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-[#6B5446] mb-1">Correo electrónico de envío</label>
+          <input type="email" required placeholder="mama@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-200 text-sm font-semibold" />
+        </div>
+        <button type="submit" class="w-full btn-bubbly bg-[#8ED13B] hover:bg-[#7BBF2A] text-white font-display font-bold py-3 rounded-xl shadow-bubbly">
+          Confirmar Solicitud
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER CÁLIDO                                                         -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#563826] text-[#F7F1E1] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#6E4B36]">
+        <div class="text-center md:text-left">
+          <h3 class="font-display font-bold text-2xl text-white">Las Aventuras de <span class="text-[#F6A6B2]">Kuko</span></h3>
+          <p class="text-sm text-[#D9C7B8] mt-1">Aprendizaje preescolar con ternura, imaginación y valores junto a Naty y sus amigos peluches.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 text-sm font-bold">
+          <a href="#inicio" class="hover:text-[#F7D84A]">Inicio</a>
+          <a href="#videos" class="hover:text-[#F7D84A]">Videos</a>
+          <a href="#personajes" class="hover:text-[#F7D84A]">Personajes</a>
+          <a href="#cuaderno" class="hover:text-[#F7D84A]">Cuaderno</a>
+          <a href="#tienda" class="hover:text-[#F7D84A]">Tienda</a>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-xs text-[#C4B09F]">
+        © 2026 Las Aventuras de Kuko &amp; El Cuaderno de Actividades de Kuko. Todos los derechos reservados. Diseñado con cariño para familias y peques de preescolar.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT MODULAR: DATOS, IMÁGENES DE PERSONAJES Y LÓGICA INTERACTIVA -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * MÓDULO 1: CATÁLOGO COMPLETO DE LOS 30 PERSONAJES OFICIALES DE KUKO
+     * Incluye las imágenes frontales generadas y la referencia de ficha original
+     * =========================================================================
+     */
+    const CHARACTERS_DATA = [
+      {
+        id: 'kuko',
+        name: 'Kuko',
+        group: 'Protagonistas',
+        role: 'Protagonista',
+        height: '0.55 m',
+        colors: ['#C7926A', '#F7F1E1', '#F5F0E1', '#4A2E1B'],
+        bgTint: '#F7F1E1',
+        borderColor: '#4A2E1B',
+        subject: 'Vocales, Curiosidad y Valores',
+        trait: 'Conejito de peluche café claro con orejas largas erguidas, hocico ovalado crema, boca en "w" invertida y su inconfundible pañal de tela crema con pliegues.',
+        phrase: '¡Hola amiguitos! ¿Exploramos una nueva letra hoy? 🐰'
+      },
+      {
+        id: 'naty',
+        name: 'Naty',
+        group: 'Protagonistas',
+        role: 'Compañera Inseparable',
+        height: '1.00 m',
+        colors: ['#FAF7F0', '#42332B', '#FAD5B8', '#F4B6A8'],
+        bgTint: '#FAF7F0',
+        borderColor: '#4A2E1B',
+        subject: 'Cuentos, Empatía y Guiar Aventuras',
+        trait: 'La inseparable amiga de Kuko: niña dulce con cabello oscuro lacio a los hombros, vestido blanco hueso de cuello redondo, calcetas cortas y zapatitos blancos.',
+        phrase: '¡Con Kuko y nuestros amigos cada día es una gran aventura! 👧'
+      },
+      {
+        id: 'munequita',
+        name: 'Muñequita',
+        group: 'Pandilla Principal',
+        role: 'Amiga del Sombrero',
+        height: '0.55 m',
+        colors: ['#F6A6B2', '#F5E1B5', '#B88255', '#FAD5B8', '#FAF5EB'],
+        bgTint: '#FDECEF',
+        borderColor: '#4A2E1B',
+        subject: 'Juegos al Aire Libre y Amistad',
+        trait: 'Tierna muñequita con trenzas castañas, sombrero de paja arena con cinta y moñito rosa pastel, vestido rosa de manga abombada y zapatos merceditas crema.',
+        phrase: '¡Qué bonito día para jugar con mi sombrero de paja y mi vestido rosa! 🎀'
+      },
+      {
+        id: 'jimjim',
+        name: 'Jimjim',
+        group: 'Pandilla Principal',
+        role: 'Osito Explorador',
+        height: '0.55 m',
+        colors: ['#D4A16A', '#A3D4EE', '#F5D061', '#F7EAD2'],
+        bgTint: '#EEF8FD',
+        borderColor: '#4A2E1B',
+        subject: 'Exploración y Naturaleza',
+        trait: 'Osito café claro vestido con mameluco completo azul cielo con capucha de orejitas de oso e interior crema, y un medallón circular amarillo en el pecho.',
+        phrase: '¡Mi medallón amarillo brilla cuando descubrimos algo nuevo! 🐻'
+      },
+      {
+        id: 'pipis',
+        name: 'Pipis',
+        group: 'Familia Pipis y Vaquitas',
+        role: 'Pingüinito Aventurero',
+        height: '0.45 m',
+        colors: ['#8ED13B', '#FFA726', '#FFFFFF', '#424B54'],
+        bgTint: '#F1FBE4',
+        borderColor: '#4A2E1B',
+        subject: 'Motricidad y Juego Activo',
+        trait: 'Pingüinito simpático vestido con sudadera completa verde limón con capucha de orejitas redondeadas, panza ovalada blanca y pico/patas naranja.',
+        phrase: '¡Saltemos juntos como pingüinitos felices! 🐧'
+      },
+      {
+        id: 'pipis-bebe',
+        name: 'Pipis bebé',
+        group: 'Familia Pipis y Vaquitas',
+        role: 'Pingüinito Bebé',
+        height: '0.35 m',
+        colors: ['#98D847', '#FF9E9E', '#FFA726', '#FFFFFF'],
+        bgTint: '#F4FCEB',
+        borderColor: '#4A2E1B',
+        subject: 'Primeros Sonidos y Canciones',
+        trait: 'Pingüinito más chiquito y regordete de la familia con sudadera verde con capucha de orejitas y tiernas mejillas rosadas.',
+        phrase: '¡Pío, pío! ¡Me encanta cantar con ustedes! 🎶'
+      },
+      {
+        id: 'pipis-mama',
+        name: 'Pipis mamá',
+        group: 'Familia Pipis y Vaquitas',
+        role: 'Mamá Pingüina',
+        height: '0.65 m',
+        colors: ['#F6A8C1', '#F48FB1', '#FFA726', '#FFFFFF'],
+        bgTint: '#FFF0F5',
+        borderColor: '#4A2E1B',
+        subject: 'Cuidado, Amor Familiar y Rutinas',
+        trait: 'Pingüina más alta y esbelta de color rosa pastel con panza blanca, pestañas dulces y pico/patas naranja.',
+        phrase: '¡Recuerden lavarse las manitas y dar muchos abrazos! 💕'
+      },
+      {
+        id: 'papapo',
+        name: 'Papapo',
+        group: 'Pandilla Principal',
+        role: 'Hipopótamo Cariñoso',
+        height: '0.55 m',
+        colors: ['#F9B8C8', '#FCD3DD', '#E05A78'],
+        bgTint: '#FFF0F4',
+        borderColor: '#4A2E1B',
+        subject: 'Emociones y Amistad',
+        trait: 'Hipopótamo de peluche rosa pastel con hocico ancho redondeado prominente, sonrisa amplia y un corazón rosa intenso bordado en su pecho.',
+        phrase: '¡Un abrazo gigante de Papapo llena el corazón de alegría! 🦛'
+      },
+      {
+        id: 'sunbejita',
+        name: 'Sunbejita',
+        group: 'Pandilla Principal',
+        role: 'Abejita-Flor Musical',
+        height: '0.45 m',
+        colors: ['#F7B58C', '#F7D84A', '#8C5A2B', '#FAF3E3'],
+        bgTint: '#FFF9E2',
+        borderColor: '#4A2E1B',
+        subject: 'Música, Ritmo y Polinización',
+        trait: 'Muñequita abejita con capucha de pétalos de flor color durazno, dos antenas café, cuerpo rayado amarillo y café, y alitas translúcidas.',
+        phrase: '¡Bzzz-bzzz! ¡Aprendamos rimas al ritmo de la música! 🐝'
+      },
+      {
+        id: 'borreguito',
+        name: 'Borreguito',
+        group: 'Pandilla Principal',
+        role: 'Maestro de Números',
+        height: '0.55 m',
+        colors: ['#FCFBF5', '#F8E5D2', '#F5B8B8', '#D98888'],
+        bgTint: '#FAF8F5',
+        borderColor: '#4A2E1B',
+        subject: 'Números 1, 2, 3 y Conteo',
+        trait: 'Ovejita esponjosa con silueta de nube de lana blanca, cara ovalada crema, orejitas caídas, mejillas rosadas y naricita en "Y".',
+        phrase: '¡Uno, dos, tres saltitos sobre las nubes! 🐑'
+      },
+      {
+        id: 'capibara',
+        name: 'Capibara',
+        group: 'Idiomas y Mundo',
+        role: 'Profe de Inglés',
+        height: '0.50 m',
+        colors: ['#B97E49', '#CFA071', '#8E5B37'],
+        bgTint: '#F9F1E8',
+        borderColor: '#4A2E1B',
+        subject: 'Saludos y Palabras en Inglés',
+        trait: 'Capibara tranquilo de pelaje café con hocico chato y ancho café claro, nariz achatada oscura y patitas con puntas oscuras.',
+        phrase: 'Hello friends! Let’s learn English together! 🦫'
+      },
+      {
+        id: 'changuito',
+        name: 'Changuito',
+        group: 'Idiomas y Mundo',
+        role: 'Monito Soleado',
+        height: '0.55 m',
+        colors: ['#A66D46', '#F6D8B4', '#F7BD45'],
+        bgTint: '#FDF4E7',
+        borderColor: '#4A2E1B',
+        subject: 'Coordinación, Ritmo y Juego',
+        trait: 'Monito café con mechón puntiagudo arriba, antifaz facial crema en corazón, cola larga enroscada y un emblema de sol amarillo con rayos en su pancita.',
+        phrase: '¡Con el sol en mi pancita siempre hay energía para jugar! 🐒'
+      },
+      {
+        id: 'conejito',
+        name: 'Conejito',
+        group: 'Idiomas y Mundo',
+        role: 'Profe de Francés',
+        height: '0.55 m',
+        colors: ['#FFFFFF', '#7CC4F2', '#3D8ED6', '#F2C94C'],
+        bgTint: '#EBF6FE',
+        borderColor: '#4A2E1B',
+        subject: 'Colores y Palabras en Francés',
+        trait: 'Conejita blanca con interior de orejas azul celeste, pestañas dulces y overol azul con bolsillo frontal y botones amarillos.',
+        phrase: 'Bonjour! Vamos a pintar el mundo: Bleu, Rouge, Jaune! 🐇'
+      },
+      {
+        id: 'delfin',
+        name: 'Delfín',
+        group: 'Idiomas y Mundo',
+        role: 'Explorador del Océano',
+        height: '0.55 m',
+        colors: ['#A9B8C7', '#F2F6FA', '#2C3E50'],
+        bgTint: '#EEF4F9',
+        borderColor: '#4A2E1B',
+        subject: 'Agua, Naturaleza y Sonidos',
+        trait: 'Delfín tierno gris azulado con panza blanca, hocico corto romo, aleta dorsal redondeada y aletas laterales abiertas.',
+        phrase: '¡Splash! ¡Cuidemos el agua y los animales del mar! 🐬'
+      },
+      {
+        id: 'dino',
+        name: 'Dino',
+        group: 'Idiomas y Mundo',
+        role: 'Dinosaurio de Letras',
+        height: '0.65 m',
+        colors: ['#2E86E5', '#82C4F8', '#1F5AA6', '#E53935'],
+        bgTint: '#EBF3FE',
+        borderColor: '#4A2E1B',
+        subject: 'Vocal O y Sonidos Fuertes',
+        trait: 'Dinosaurio azul brillante de cuello largo con hilera de placas triangulares azul oscuro desde la cabeza hasta la cola y un corazón rojo en su pierna trasera.',
+        phrase: '¡ROOOAR de emoción cuando aprendemos la vocal O! 🦖'
+      },
+      {
+        id: 'duende',
+        name: 'Duende',
+        group: 'Fantasía y Bosque',
+        role: 'Ayudante Mágico',
+        height: '0.55 m',
+        colors: ['#4B9B48', '#D93B3B', '#F2C94C', '#FAD5B8'],
+        bgTint: '#EEF8EE',
+        borderColor: '#4A2E1B',
+        subject: 'Cuentos Clásicos y Generosidad',
+        trait: 'Duendecito de orejas puntiagudas con gorro navideño rojo de pompón blanco, túnica verde con cuello rojo en picos y cinturón café con hebilla dorada.',
+        phrase: '¡Compartir y ayudar a los amigos es la mejor magia! 🧝'
+      },
+      {
+        id: 'elefantito',
+        name: 'Elefantito',
+        group: 'Idiomas y Mundo',
+        role: 'Maestro de Memoria',
+        height: '0.55 m',
+        colors: ['#B0B5BA', '#FAF0B4', '#FAF7E8', '#F5B8B8'],
+        bgTint: '#F4F5F6',
+        borderColor: '#4A2E1B',
+        subject: 'Letra E y Juegos de Memoria',
+        trait: 'Elefantito gris suave con orejas enormes redondeadas de interior amarillo pastel, trompa corta curvada y panza crema.',
+        phrase: '¡Con mis orejas grandes recuerdo cada palabra con la E! 🐘'
+      },
+      {
+        id: 'erizo',
+        name: 'Erizo',
+        group: 'Fantasía y Bosque',
+        role: 'Erizo Musical',
+        height: '0.50 m',
+        colors: ['#75C9B7', '#EBE4D6', '#F5B8B8'],
+        bgTint: '#ECFAF7',
+        borderColor: '#4A2E1B',
+        subject: 'Canciones y Atención Auditiva',
+        trait: 'Erizo tierno con cara y panza crema, púas esponjosas color menta turquesa en su espalda y una nota musical menta bordada en la pancita.',
+        phrase: '¡Escuchemos las notas musicales del bosque! 🦔'
+      },
+      {
+        id: 'gatito-rosa',
+        name: 'Gatito rosa',
+        group: 'Ponies y Gatitos',
+        role: 'Gatito de la Letra M',
+        height: '0.50 m',
+        colors: ['#FBC8D2', '#F28CA2', '#E56B85'],
+        bgTint: '#FFF1F4',
+        borderColor: '#4A2E1B',
+        subject: 'Letra M y Trazos Suaves',
+        trait: 'Gatito de pelaje rosa pastel con orejas triangulares, bigotes finos y un corazón rosa oscuro bordado en el centro del pecho.',
+        phrase: '¡Miau! M de Mamá, Manzana y Mariposa 🐱'
+      },
+      {
+        id: 'gatito-verde',
+        name: 'Gatito verde',
+        group: 'Ponies y Gatitos',
+        role: 'Gatito Creativo',
+        height: '0.50 m',
+        colors: ['#A8D846', '#C94CC9', '#474B6B', '#F9A8B8'],
+        bgTint: '#F4FBE6',
+        borderColor: '#4A2E1B',
+        subject: 'Combinación de Colores y Plastilina',
+        trait: 'Gatito verde limón con interior de orejas fucsia, franja inferior azul oscuro y una llamativa cola esponjosa rosa pastel.',
+        phrase: '¡Mezclemos colores divertidos con plastilina! 🍏'
+      },
+      {
+        id: 'gatito-gris-persa',
+        name: 'Gatito gris persa',
+        group: 'Ponies y Gatitos',
+        role: 'Gatito Esponjoso',
+        height: '0.50 m',
+        colors: ['#7A777B', '#9D999E', '#8C583A', '#F5A9B8'],
+        bgTint: '#F2F1F3',
+        borderColor: '#4A2E1B',
+        subject: 'Texturas y Observación',
+        trait: 'Gatito persa de pelaje gris esponjoso y despeinado, mejillas rosadas y una placa ovalada café tipo piel colgando en el pecho.',
+        phrase: '¡Qué suavecito es explorar texturas nuevas! 🐈'
+      },
+      {
+        id: 'leoncito',
+        name: 'Leoncito',
+        group: 'Fantasía y Bosque',
+        role: 'León Arcoíris',
+        height: '0.55 m',
+        colors: ['#F7C252', '#E84A4A', '#F28C38', '#59B356', '#4292D6', '#8B5CB8'],
+        bgTint: '#FFF8E7',
+        borderColor: '#4A2E1B',
+        subject: 'Valentía y Colores del Arcoíris',
+        trait: 'Leoncito amarillo dorado rodeado por una gran melena arcoíris esponjosa de siete colores vibrantes.',
+        phrase: '¡Cada color de mi melena hace brillar tu imaginación! 🦁'
+      },
+      {
+        id: 'lobo-peluche',
+        name: 'Lobo peluche',
+        group: 'Fantasía y Bosque',
+        role: 'Lobito Amistoso',
+        height: '0.55 m',
+        colors: ['#A5ACB3', '#F2F1EC', '#7D848B'],
+        bgTint: '#F3F4F6',
+        borderColor: '#4A2E1B',
+        subject: 'Trabajo en Equipo y Compañerismo',
+        trait: 'Lobito gris de peluche con gran melena blanca esponjosa alrededor de la cara, orejas triangulares erguidas y pancita blanca.',
+        phrase: '¡En manada siempre nos cuidamos y aprendemos mejor! 🐺'
+      },
+      {
+        id: 'manchitas',
+        name: 'Manchitas',
+        group: 'Fantasía y Bosque',
+        role: 'Cachorrito Dálmata',
+        height: '0.40 m',
+        colors: ['#FCFBF7', '#3D3632', '#E57373'],
+        bgTint: '#FAF9F5',
+        borderColor: '#4A2E1B',
+        subject: 'Conteo de Manchas y Formas',
+        trait: 'Cachorrito dálmata blanco pequeñito con orejas caídas oscuras y manchitas negras repartidas por su cuerpo.',
+        phrase: '¡Guau! ¿Me ayudas a contar cuántas manchitas tengo? 🐶'
+      },
+      {
+        id: 'monkeys',
+        name: 'Monkeys',
+        group: 'Fantasía y Bosque',
+        role: 'Monito Sonaja Multicolor',
+        height: '0.50 m',
+        colors: ['#9A7EC2', '#FBE8B2', '#F28C38', '#4292D6'],
+        bgTint: '#F5F0FA',
+        borderColor: '#4A2E1B',
+        subject: 'Sonidos, Ritmo y Patrones',
+        trait: 'Original monito sonaja con cuerpo cilíndrico morado, antifaz crema, orejas con estampados distintos y parche de rayas multicolores en el pecho.',
+        phrase: '¡Chaca-chaca! ¡Sigamos el ritmo con las palmas! 🎶'
+      },
+      {
+        id: 'perrito',
+        name: 'Perrito',
+        group: 'Pandilla Principal',
+        role: 'Guía de la Semana',
+        height: '0.55 m',
+        colors: ['#333333', '#FFFFFF', '#D93838', '#F2B8A0'],
+        bgTint: '#F4F4F4',
+        borderColor: '#4A2E1B',
+        subject: 'Días de la Semana y Hábitos',
+        trait: 'Perrito negro con franja blanca central en la cara, aros blancos alrededor de los ojos y un corazón rojo atravesado por una flecha en el pecho.',
+        phrase: '¡De lunes a domingo organizamos nuestras tareas con amor! 🐕'
+      },
+      {
+        id: 'unicornio-blanco',
+        name: 'Unicornio blanco',
+        group: 'Ponies y Gatitos',
+        role: 'Hada de los Cuentos',
+        height: '0.48 m',
+        colors: ['#FFFFFF', '#9B59B6', '#C39BD3', '#7D3C98'],
+        bgTint: '#F7F0FB',
+        borderColor: '#4A2E1B',
+        subject: 'Vocal U, Cuentos y Fantasía',
+        trait: 'Unicornio blanco puro con cuerno espiral morado, crin y cola onduladas en tonos morados y pezuñas moradas.',
+        phrase: '¡U de Unicornio! ¡Viajemos al mundo de los cuentos! 🦄'
+      },
+      {
+        id: 'pony-rosa-mexicano',
+        name: 'Pony rosa mexicano',
+        group: 'Ponies y Gatitos',
+        role: 'Pony Mágico Tricolor',
+        height: '0.50 m',
+        colors: ['#E4007C', '#F7C948', '#29B6F6'],
+        bgTint: '#FDE8F3',
+        borderColor: '#4A2E1B',
+        subject: 'Creatividad y Estrellas de Logro',
+        trait: 'Pony vibrante color rosa mexicano con cuerno espiral dorado, crin y cola tricolor (rosa mexicano, amarillo y turquesa) y estrellita en el lomo.',
+        phrase: '¡Brilla como una estrella con cada actividad completada! 🌟'
+      },
+      {
+        id: 'vaquita',
+        name: 'Vaquita',
+        group: 'Familia Pipis y Vaquitas',
+        role: 'Vaquita Bebé',
+        height: '0.45 m',
+        colors: ['#A6D4F2', '#FAF5E6', '#D9D2C5', '#F2C6CE'],
+        bgTint: '#EDF6FC',
+        borderColor: '#4A2E1B',
+        subject: 'Ternura y Aprendizaje Temprano',
+        trait: 'Vaquita pequeñita vestida con mameluco azul celeste con capucha de orejitas y cuernitos crema, y hocico blanco.',
+        phrase: '¡Muuu! ¡Qué bonito aprender jugando con mi mameluco azul! 🐮'
+      },
+      {
+        id: 'vaquita-grande',
+        name: 'Vaquita grande',
+        group: 'Familia Pipis y Vaquitas',
+        role: 'Mamá Vaquita',
+        height: '0.65 m',
+        colors: ['#FAF7F0', '#8C5A3C', '#F2C6CE', '#7A4B2A'],
+        bgTint: '#FAF6EE',
+        borderColor: '#4A2E1B',
+        subject: 'Naturaleza, Granja y Alimentación Sana',
+        trait: 'Vaquita blanca con manchas cafés irregulares, cuernos claros, hocico rosado ovalado y pezuñas cafés.',
+        phrase: '¡Muuu! ¡Conozcamos los animales de la granja y sus sonidos! 🐄'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * MÓDULO 2: EPISODIOS EDUCATIVOS DE YOUTUBE (Con categorías solicitadas)
+     * =========================================================================
+     */
+    const EPISODES_DATA = [
+      {
+        id: 'kuko-letra-a',
+        title: 'Kuko y la Letra A',
+        category: 'Letras y Vocales',
+        characterId: 'kuko',
+        duration: '04:15',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        summary: 'Kuko y Naty buscan objetos que empiezan con la vocal A: Árbol, Abeja, Arcoíris y Amistad.',
+        activity: 'Traza la letra A en tu cuaderno y moldea una abejita con plastilina amarilla.'
+      },
+      {
+        id: 'elefantito-letra-e',
+        title: 'Elefantito y la Letra E',
+        category: 'Letras y Vocales',
+        characterId: 'elefantito',
+        duration: '03:50',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        summary: 'Con sus grandes orejas amarillas, Elefantito encuentra Estrellas, Espejos y Erizos.',
+        activity: 'Juega al memorama de Kuko para entrenar la súper memoria de Elefantito.'
+      },
+      {
+        id: 'dino-letra-o',
+        title: 'Dino y la Letra O',
+        category: 'Letras y Vocales',
+        characterId: 'dino',
+        duration: '04:05',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        summary: 'Dino, nuestro dinosaurio azul de cuello largo, dibuja círculos redonditos como la vocal O.',
+        activity: 'Forma un círculo grande con bloques de Lego o plastilina.'
+      },
+      {
+        id: 'gatito-rosa-letra-m',
+        title: 'Gatito Rosa y la Letra M',
+        category: 'Letras y Vocales',
+        characterId: 'gatito-rosa',
+        duration: '04:30',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        summary: 'Un episodio lleno de ternura donde Gatito Rosa enseña palabras con M: Mamá, Mano y Mariposa.',
+        activity: 'Imprime la lámina para colorear de Gatito Rosa en el Cuaderno.'
+      },
+      {
+        id: 'borreguito-numeros-1-3',
+        title: 'Borreguito Cuenta del 1 al 3',
+        category: 'Números y Rutinas',
+        characterId: 'borreguito',
+        duration: '05:10',
+        badgeColor: 'bg-lime-100 text-lime-900',
+        summary: 'Saltando sobre nubecitas suaves, Borreguito enseña a contar del 1 al 3 con objetos cotidianos.',
+        activity: 'Agrupa 1 cuchara, 2 calcetines y 3 juguetes favoritos en casa.'
+      },
+      {
+        id: 'perrito-rutina-semana',
+        title: 'Perrito y la Rutina de la Semana',
+        category: 'Números y Rutinas',
+        characterId: 'perrito',
+        duration: '05:00',
+        badgeColor: 'bg-lime-100 text-lime-900',
+        summary: 'Perrito organiza los días de lunes a domingo: lavarse los dientes, recoger juguetes y leer cuentos.',
+        activity: 'Completa las actividades diarias en el Portal para Papás y gana estrellitas.'
+      },
+      {
+        id: 'capibara-saludos-ingles',
+        title: 'Capibara: Saludos en Inglés',
+        category: 'Inglés y Francés',
+        characterId: 'capibara',
+        duration: '03:45',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        summary: 'Capibara saluda a toda la pandilla en inglés: Hello, Good morning, Thank you y Bye-bye!',
+        activity: 'Practica los 4 saludos en el Tablero de Idiomas con Audio.'
+      },
+      {
+        id: 'conejito-colores-frances',
+        title: 'Conejito: Colores en Francés',
+        category: 'Inglés y Francés',
+        characterId: 'conejito',
+        duration: '04:20',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        summary: '¡Bonjour! Conejito con su overol azul enseña Bleu (azul), Rouge (rojo), Jaune (amarillo) y Vert (verde).',
+        activity: 'Busca en tu cuarto un objeto "Bleu" y otro "Jaune".'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * RENDERIZADO DE IMÁGENES FRONTALES Y FICHAS DE PERSONAJES
+     * =========================================================================
+     */
+    let heroSheetMode = false;
+    let gallerySheetMode = false;
+    let coloringLineMode = true;
+
+    function renderHeroStage() {
+      const toggleBtn = document.getElementById('hero-view-toggle');
+      if (toggleBtn) {
+        toggleBtn.textContent = heroSheetMode ? 'Vista: Ficha Original' : 'Vista: Frontal';
+      }
+      ['naty', 'kuko'].forEach(id => {
+        const slot = document.getElementById(`hero-char-${id}`);
+        if (slot) slot.innerHTML = getCharacterImageHTML(id, 'w-full h-full', { sheet: heroSheetMode });
+      });
+      ['munequita', 'jimjim', 'pipis', 'papapo', 'sunbejita', 'capibara'].forEach(id => {
+        const slot = document.getElementById(`hero-char-${id}`);
+        if (slot) slot.innerHTML = getCharacterImageHTML(id, 'w-full h-full', { sheet: heroSheetMode });
+      });
+    }
+
+    function toggleHeroSheetView() {
+      heroSheetMode = !heroSheetMode;
+      renderHeroStage();
+      showToast(heroSheetMode ? 'Mostrando hojas de referencia de personajes 📋' : 'Mostrando ilustraciones frontales 🐰', 'bg-[#563826]');
+    }
+
+    function toggleGallerySheetView() {
+      gallerySheetMode = !gallerySheetMode;
+      const btn = document.getElementById('gallery-sheet-toggle');
+      if (btn) {
+        btn.textContent = gallerySheetMode ? '🖼️ Ver Ilustración Frontal' : '📋 Ver Ficha Original';
+      }
+      renderCharacters();
+    }
+
+    function toggleColoringMode() {
+      coloringLineMode = !coloringLineMode;
+      const btn = document.getElementById('coloring-mode-toggle');
+      if (btn) {
+        btn.textContent = coloringLineMode ? 'Modo: Colorear (Línea)' : 'Modo: Referencia a Color';
+      }
+      updateColoringSheet();
+    }
+
+    function initColoringGenerator() {
+      const select = document.getElementById('coloring-char-select');
+      const letterSelect = document.getElementById('coloring-letter-select');
+      if (!select || !letterSelect) return;
+
+      select.innerHTML = CHARACTERS_DATA.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      select.addEventListener('change', updateColoringSheet);
+      letterSelect.addEventListener('change', updateColoringSheet);
+      updateColoringSheet();
+    }
+
+    function updateColoringSheet() {
+      const select = document.getElementById('coloring-char-select');
+      const letterSelect = document.getElementById('coloring-letter-select');
+      const preview = document.getElementById('coloring-sheet-preview');
+      if (!select || !letterSelect || !preview) return;
+
+      const char = CHARACTERS_DATA.find(c => c.id === select.value) || CHARACTERS_DATA[0];
+      const [letters, phrase] = letterSelect.value.split('|');
+
+      preview.innerHTML = `
+        <div class="flex items-center justify-between border-b-2 border-gray-300 pb-2 mb-3 text-left">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-gray-500">Cuaderno de Actividades de Kuko</p>
+            <h5 class="font-display font-bold text-lg text-gray-800">Colorea a ${char.name}</h5>
+          </div>
+          <div class="text-right">
+            <span class="font-display font-bold text-2xl text-gray-800 block leading-none">${letters}</span>
+            <span class="text-[11px] font-bold text-gray-500">${phrase}</span>
+          </div>
+        </div>
+        <div class="py-2 flex items-center justify-center">
+          ${getCharacterImageHTML(char, 'w-44 h-48', { lineArt: coloringLineMode })}
+        </div>
+        <div class="mt-2 pt-2 border-t border-dashed border-gray-300 flex justify-between text-[11px] font-bold text-gray-500">
+          <span>Nombre: ______________________</span>
+          <span>⭐ ¡Excelente trabajo!</span>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * MÓDULO 3: ACTIVIDADES DIARIAS INICIALES DEL CUADERNO (TRACKER PAPÁS)
+     * =========================================================================
+     */
+    const DEFAULT_DAILY_TASKS = [
+      { id: 't1', title: 'Escuchar y repetir saludos en Inglés con Capibara', area: 'Inglés / Francés', character: 'Capibara', completed: false },
+      { id: 't2', title: 'Identificar y trazar la Vocal A con Kuko y Naty', area: 'Lectoescritura', character: 'Kuko', completed: false },
+      { id: 't3', title: 'Contar 3 bloques de Lego o juguetes con Borreguito', area: 'Matemáticas', character: 'Borreguito', completed: false },
+      { id: 't4', title: 'Moldear las orejitas de Kuko con plastilina', area: 'Plastilina / Legos', character: 'Naty', completed: false },
+      { id: 't5', title: 'Completar una ronda del Juego de Memoria de Kuko', area: 'Juegos de Memoria', character: 'Elefantito', completed: false },
+      { id: 't6', title: 'Practicar colores en Francés (Bleu, Rouge) con Conejito', area: 'Inglés / Francés', character: 'Conejito', completed: false }
+    ];
+
+    /**
+     * =========================================================================
+     * MÓDULO 4: TARJETAS DE IDIOMAS (ESPAÑOL, INGLÉS Y FRANCÉS CON AUDIO)
+     * =========================================================================
+     */
+    const LANGUAGE_CARDS = [
+      { emoji: '👋', es: '¡Hola!', en: 'Hello!', fr: 'Bonjour!', color: 'bg-amber-50 border-amber-200', teacher: 'Capibara & Conejito' },
+      { emoji: '🌞', es: 'Buenos días', en: 'Good morning', fr: 'Bon matin', color: 'bg-yellow-50 border-yellow-200', teacher: 'Sunbejita' },
+      { emoji: '🔵', es: 'Color Azul', en: 'Blue', fr: 'Bleu', color: 'bg-sky-50 border-sky-200', teacher: 'Conejito' },
+      { emoji: '🔴', es: 'Color Rojo', en: 'Red', fr: 'Rouge', color: 'bg-rose-50 border-rose-200', teacher: 'Dino' },
+      { emoji: '🟡', es: 'Color Amarillo', en: 'Yellow', fr: 'Jaune', color: 'bg-amber-50 border-amber-300', teacher: 'Leoncito' },
+      { emoji: '🟢', es: 'Color Verde', en: 'Green', fr: 'Vert', color: 'bg-lime-50 border-lime-200', teacher: 'Pipis' },
+      { emoji: '🐰', es: 'Conejito', en: 'Little Bunny', fr: 'Petit Lapin', color: 'bg-orange-50 border-orange-200', teacher: 'Kuko' },
+      { emoji: '💖', es: 'Gracias', en: 'Thank you', fr: 'Merci', color: 'bg-pink-50 border-pink-200', teacher: 'Naty' }
+    ];
+
+    function getCharacterSVG(type, sizeClass = 'w-24 h-24', lineArt = false) {
+      return getCharacterImageHTML(type, sizeClass, { lineArt });
+    }
+
+    /**
+     * =========================================================================
+     * INTERACCIÓN DE SALUDO EN LA ESCENA HERO
+     * =========================================================================
+     */
+    function sayHeroHello(charId) {
+      const char = CHARACTERS_DATA.find(c => c.id === charId);
+      if (!char) return;
+      const bubble = document.getElementById('hero-speech-bubble');
+      bubble.textContent = `${char.name}: "${char.phrase}"`;
+      showToast(`${char.name} (${char.height}) te saluda 👋`, 'bg-[#563826]');
+    }
+
+    /**
+     * =========================================================================
+     * SISTEMA DE NOTIFICACIONES AMIGABLES (TOAST)
+     * =========================================================================
+     */
+    function showToast(message, bgClass = 'bg-[#563826]') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `${bgClass} text-white font-display font-semibold text-sm px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `<span>✨</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * =========================================================================
+     * RENDERIZADO DE VIDEOS Y FILTROS
+     * =========================================================================
+     */
+    let activeVideoCategory = 'Todos';
+
+    function renderVideos() {
+      const categories = ['Todos', 'Letras y Vocales', 'Números y Rutinas', 'Inglés y Francés'];
+      const filtersEl = document.getElementById('video-filters');
+      filtersEl.innerHTML = categories.map(cat => {
+        const isActive = cat === activeVideoCategory;
+        return `<button onclick="filterVideos('${cat}')" class="btn-bubbly px-4 sm:px-5 py-2.5 rounded-2xl font-display font-bold text-sm transition-all ${
+          isActive
+            ? 'bg-[#FF4B4B] text-white shadow-bubbly'
+            : 'bg-[#FFFDF7] text-[#5C4538] border-2 border-amber-200 hover:border-[#FF4B4B]'
+        }">${cat}</button>`;
+      }).join('');
+
+      const filtered = activeVideoCategory === 'Todos'
+        ? EPISODES_DATA
+        : EPISODES_DATA.filter(ep => ep.category === activeVideoCategory);
+
+      const gridEl = document.getElementById('videos-grid');
+      gridEl.innerHTML = filtered.map(ep => {
+        const char = CHARACTERS_DATA.find(c => c.id === ep.characterId) || CHARACTERS_DATA[0];
+        return `
+          <article class="bg-[#FFFDF7] rounded-3xl border-2 border-[#4A2E1B] overflow-hidden shadow-sm hover:shadow-soft transition-all flex flex-col justify-between group">
+            <div>
+              <!-- Miniatura Ilustrada del Video -->
+              <div onclick="openVideoModal('${ep.id}')" style="background-color: ${char.bgTint};" class="relative h-44 flex items-center justify-center cursor-pointer overflow-hidden border-b-2 border-[#4A2E1B]/20 p-2">
+                <div class="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300">
+                  ${getCharacterImageHTML(char, 'h-36 w-auto max-w-full')}
+                </div>
+                <!-- Botón Play central -->
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-white/95 text-[#FF4B4B] border-2 border-[#4A2E1B] shadow-md flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 bg-[#4A2E1B] text-white text-xs font-bold px-2.5 py-1 rounded-lg">${ep.duration}</span>
+              </div>
+
+              <div class="p-5">
+                <span class="inline-block ${ep.badgeColor} text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                  ${ep.category}
+                </span>
+                <h3 class="font-display font-bold text-lg text-[#563826] leading-snug mb-2">
+                  ${ep.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6B5446] font-semibold line-clamp-2">
+                  ${ep.summary}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <button onclick="openVideoModal('${ep.id}')" class="w-full btn-bubbly bg-white hover:bg-rose-50 text-[#D14D6B] border-2 border-[#4A2E1B] font-display font-bold text-sm py-2.5 rounded-xl">
+                ▶ Ver Aventura y Actividad
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterVideos(cat) {
+      activeVideoCategory = cat;
+      renderVideos();
+    }
+
+    function openVideoModal(epId) {
+      const ep = EPISODES_DATA.find(e => e.id === epId);
+      const char = CHARACTERS_DATA.find(c => c.id === ep.characterId) || CHARACTERS_DATA[0];
+
+      document.getElementById('video-modal-category').textContent = `${ep.category} • Con ${char.name}`;
+      document.getElementById('video-modal-title').textContent = ep.title;
+      document.getElementById('video-modal-desc').textContent = ep.summary;
+      document.getElementById('video-modal-activity').textContent = ep.activity;
+
+      document.getElementById('video-modal-screen').style.backgroundColor = char.bgTint;
+      document.getElementById('video-modal-screen').innerHTML = `
+        <div class="flex flex-col items-center justify-center py-3">
+          ${getCharacterImageHTML(char, 'h-40 w-auto max-w-full')}
+          <p class="font-display font-bold text-lg text-[#563826] mt-2">Episodio: ${ep.title}</p>
+          <p class="text-xs font-bold text-[#7A6355] mt-1">Disponible en el canal oficial de YouTube "Las Aventuras de Kuko"</p>
+        </div>
+      `;
+
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * RENDERIZADO DE LOS 30 PERSONAJES CON FILTROS Y BÚSQUEDA
+     * =========================================================================
+     */
+    let activeCharacterGroup = 'Todos (30)';
+    let characterSearchQuery = '';
+
+    function renderCharacters() {
+      const groups = ['Todos (30)', 'Protagonistas', 'Pandilla Principal', 'Idiomas y Mundo', 'Familia Pipis y Vaquitas', 'Ponies y Gatitos', 'Fantasía y Bosque'];
+      const filtersContainer = document.getElementById('character-group-filters');
+      if (filtersContainer) {
+        filtersContainer.innerHTML = groups.map(g => {
+          const active = g === activeCharacterGroup;
+          return `<button type="button" onclick="setCharacterGroup('${g}')" class="px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all ${
+            active
+              ? 'bg-[#8ED13B] text-white shadow-sm'
+              : 'bg-amber-50 text-[#5C4538] hover:bg-amber-100'
+          }">${g}</button>`;
+        }).join('');
+      }
+
+      const filtered = CHARACTERS_DATA.filter(char => {
+        const matchesGroup = activeCharacterGroup === 'Todos (30)' || char.group === activeCharacterGroup;
+        const q = characterSearchQuery.toLowerCase().trim();
+        const matchesSearch = !q || char.name.toLowerCase().includes(q) || char.subject.toLowerCase().includes(q) || char.role.toLowerCase().includes(q);
+        return matchesGroup && matchesSearch;
+      });
+
+      const grid = document.getElementById('characters-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-[#7A6355] font-bold">No encontramos personajes con ese nombre. ¡Prueba otra búsqueda! 🐰</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(char => `
+        <button type="button" onclick="openCharacterModal('${char.id}')" style="border-color: ${char.borderColor};" class="bg-white rounded-3xl p-4 border-2 hover:-translate-y-1.5 transition-all shadow-sm hover:shadow-soft text-center flex flex-col items-center justify-between group">
+          <div class="w-full">
+            <div class="flex items-center justify-between text-[10px] font-extrabold text-[#8A6D5B] mb-1.5">
+              <span class="bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">${char.height}</span>
+              <span class="flex gap-1">
+                ${char.colors.slice(0, 4).map(hex => `<span style="background-color:${hex}" class="w-2.5 h-2.5 rounded-full border border-[#4A2E1B]/40"></span>`).join('')}
+              </span>
+            </div>
+            <div style="background-color: ${char.bgTint};" class="w-full h-32 py-2 rounded-2xl mb-3 border border-[#4A2E1B]/20 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+              ${getCharacterImageHTML(char, 'h-28 w-auto max-w-full', { sheet: gallerySheetMode })}
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#563826] leading-tight">${char.name}</h3>
+            <span class="text-[11px] font-extrabold uppercase tracking-wide text-[#8A6D5B] block mt-0.5">${char.role}</span>
+          </div>
+          <p class="text-xs font-bold text-[#3D8ED6] mt-2 line-clamp-1">${char.subject}</p>
+        </button>
+      `).join('');
+    }
+
+    function setCharacterGroup(groupName) {
+      activeCharacterGroup = groupName;
+      renderCharacters();
+    }
+
+    function openCharacterModal(charId) {
+      const char = CHARACTERS_DATA.find(c => c.id === charId);
+      const colorDots = char.colors.map(hex => `<span style="background-color:${hex}" class="w-7 h-7 rounded-full border-2 border-[#4A2E1B]/30 shadow-sm inline-flex items-center justify-center" title="${hex}"></span>`).join('');
+
+      document.getElementById('character-modal-body').innerHTML = `
+        <div style="background-color: ${char.bgTint}; border-color: ${char.borderColor};" class="w-44 h-48 mx-auto rounded-3xl border-4 flex items-center justify-center shadow-inner p-2 overflow-hidden">
+          ${getCharacterImageHTML(char, 'h-40 w-auto max-w-full')}
+        </div>
+        <div>
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-amber-100 text-[#6D4730]">${char.role}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-[#2669A6]">Altura: ${char.height}</span>
+          </div>
+          <h3 class="font-display font-bold text-3xl text-[#563826] mt-2">${char.name}</h3>
+        </div>
+        <p class="text-sm text-[#6B5446] font-semibold leading-relaxed">${char.trait}</p>
+        ${getCharacterImageHTML(char, 'w-full h-auto rounded-2xl border-2 border-amber-200 bg-white', { sheet: true })}
+        <div class="bg-[#FFFDF7] border border-amber-200 rounded-2xl p-3">
+          <p class="text-[11px] font-extrabold uppercase text-[#9C6B46]">Aprendizaje en el Cuaderno:</p>
+          <p class="font-display font-bold text-base text-[#3D8ED6] mt-0.5">${char.subject}</p>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-xs font-bold text-[#8A6D5B]">Paleta oficial:</span>
+          ${colorDots}
+        </div>
+        <div class="pt-2">
+          <button type="button" onclick="sendCharacterToColoring('${char.id}')" class="w-full btn-bubbly bg-[#C7926A] hover:bg-[#A8744E] text-white border-2 border-[#4A2E1B] font-display font-bold text-sm py-3 rounded-2xl shadow-bubbly">
+            🖍️ Ir a Hoja para Colorear de ${char.name}
+          </button>
+        </div>
+      `;
+      document.getElementById('character-modal').classList.remove('hidden');
+    }
+
+    function sendCharacterToColoring(charId) {
+      closeModal('character-modal');
+      const select = document.getElementById('coloring-char-select');
+      if (select) {
+        select.value = charId;
+        updateColoringSheet();
+      }
+      // Activar pestaña creativo
+      const creativeBtn = document.querySelector('.cuaderno-tab[data-tab="creativo"]');
+      if (creativeBtn) creativeBtn.click();
+      document.getElementById('cuaderno').scrollIntoView({ behavior: 'smooth' });
+      showToast('¡Lámina en línea lista para colorear e imprimir! 🖍️', 'bg-[#C7926A]');
+    }
+
+    /**
+     * IMÁGENES DE LOS PERSONAJES (carpeta img/)
+     * front = vista frontal · line = para colorear · sheet = ficha completa
+     */
+    function characterSrc(kind, id) {
+      const key = `${kind}/${id}`;
+      return (window.KUKO_IMG && window.KUKO_IMG[key]) || `img/${key}.webp`;
+    }
+
+    function getCharacterImageHTML(charOrId, sizeClass = 'w-24 h-28', options = {}) {
+      const char = typeof charOrId === 'string'
+        ? (CHARACTERS_DATA.find(c => c.id === charOrId) || CHARACTERS_DATA[0])
+        : charOrId;
+      const kind = options.sheet ? 'sheet' : (options.lineArt ? 'line' : 'front');
+      const label = kind === 'sheet' ? `Ficha de ${char.name}` : char.name;
+      return `<img src="${characterSrc(kind, char.id)}" alt="${label}" decoding="async" draggable="false" class="${sizeClass} object-contain mx-auto select-none" />`;
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * MÓDULO INTERACTIVO DEL CUADERNO: TRACKER DIARIO PARA PAPÁS
+     * =========================================================================
+     */
+    let dailyTasks = JSON.parse(localStorage.getItem('kuko_daily_tasks')) || [...DEFAULT_DAILY_TASKS];
+
+    function saveAndRenderTasks() {
+      localStorage.setItem('kuko_daily_tasks', JSON.stringify(dailyTasks));
+      const listEl = document.getElementById('daily-tasks-list');
+
+      listEl.innerHTML = dailyTasks.map(task => `
+        <div class="p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+          task.completed
+            ? 'bg-lime-50/90 border-[#8ED13B]'
+            : 'bg-white border-amber-200 hover:border-[#C7926A]'
+        }">
+          <div onclick="toggleTask('${task.id}')" class="cursor-pointer flex items-center gap-3.5 flex-1">
+            <div class="w-7 h-7 rounded-xl border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
+              task.completed ? 'bg-[#8ED13B] border-[#68A321] text-white' : 'border-amber-300 bg-amber-50'
+            }">
+              ${task.completed ? '✔' : ''}
+            </div>
+            <div>
+              <p class="font-bold text-sm sm:text-base ${task.completed ? 'line-through text-[#6E8554]' : 'text-[#4A3B32]'}">
+                ${task.title}
+              </p>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${task.area}</span>
+                <span class="text-[11px] font-bold text-[#8A6D5B]">Con ${task.character}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button type="button" onclick="toggleTask('${task.id}')" class="text-2xl" title="Marcar o desmarcar">${task.completed ? '⭐' : '☆'}</button>
+            <button type="button" onclick="deleteTask('${task.id}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#B83B56] font-bold text-xs flex items-center justify-center" title="Eliminar actividad">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      const completedCount = dailyTasks.filter(t => t.completed).length;
+      const totalCount = dailyTasks.length;
+      const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+      document.getElementById('stars-count').textContent = completedCount;
+      document.getElementById('stars-total').textContent = `/ ${totalCount} retos`;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('progress-label').textContent =
+        percent === 100
+          ? '🎉 ¡Felicidades! Completaron todas las actividades de hoy'
+          : completedCount > 0
+            ? '¡Sigan así! Kuko y Naty están muy orgullosos'
+            : '¡Comencemos la aventura de hoy!';
+    }
+
+    function toggleTask(taskId) {
+      dailyTasks = dailyTasks.map(t =>
+        t.id === taskId ? { ...t, completed: !t.completed } : t
+      );
+      saveAndRenderTasks();
+    }
+
+    function deleteTask(taskId) {
+      dailyTasks = dailyTasks.filter(t => t.id !== taskId);
+      saveAndRenderTasks();
+      showToast('Actividad eliminada del cuaderno diario 🗑️');
+    }
+
+    document.getElementById('add-task-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('new-task-title');
+      const areaInput = document.getElementById('new-task-area');
+      const charInput = document.getElementById('new-task-character');
+      if (!titleInput.value.trim()) return;
+
+      dailyTasks.unshift({
+        id: 't_' + Date.now(),
+        title: titleInput.value.trim(),
+        area: areaInput.value,
+        character: charInput.value,
+        completed: false
+      });
+      titleInput.value = '';
+      saveAndRenderTasks();
+      showToast('¡Nueva actividad añadida al cuaderno! 📝', 'bg-[#68A321]');
+    });
+
+    document.getElementById('reset-tracker-btn').addEventListener('click', () => {
+      dailyTasks = dailyTasks.map(t => ({ ...t, completed: false }));
+      saveAndRenderTasks();
+      showToast('Progreso reiniciado para un nuevo día 🌞');
+    });
+
+    /**
+     * =========================================================================
+     * TABLERO DE IDIOMAS CON AUDIO (WEB SPEECH API)
+     * =========================================================================
+     */
+    function speakWord(text, lang) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+      showToast(`🔊 ${text}`, 'bg-[#2669A6]');
+    }
+
+    function renderLanguageCards() {
+      const grid = document.getElementById('language-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = LANGUAGE_CARDS.map(card => `
+        <div class="${card.color} border-2 rounded-3xl p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">${card.emoji}</span>
+            <span class="text-[11px] font-extrabold text-[#6B5446] bg-white/80 px-2.5 py-1 rounded-full">${card.teacher}</span>
+          </div>
+          <div class="space-y-1.5">
+            <button type="button" onclick="speakWord('${card.es.replace(/'/g, "\\'")}', 'es-MX')" class="w-full text-left bg-white hover:bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl flex items-center justify-between text-xs font-bold text-[#563826]">
+              <span>🇪🇸 ${card.es}</span><span>🔊</span>
+            </button>
+            <button type="button" onclick="speakWord('${card.en.replace(/'/g, "\\'")}', 'en-US')" class="w-full text-left bg-white hover:bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl flex items-center justify-between text-xs font-bold text-[#2669A6]">
+              <span>🇬🇧 ${card.en}</span><span>🔊</span>
+            </button>
+            <button type="button" onclick="speakWord('${card.fr.replace(/'/g, "\\'")}', 'fr-FR')" class="w-full text-left bg-white hover:bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl flex items-center justify-between text-xs font-bold text-[#B83B56]">
+              <span>🇫🇷 ${card.fr}</span><span>🔊</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * =========================================================================
+     * JUEGO DE MEMORIA PREESCOLAR
+     * =========================================================================
+     */
+    const MEMORY_PAIRS = ['kuko', 'naty', 'capibara', 'dino', 'unicornio-blanco', 'pipis'];
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedPairs = 0;
+    let memoryMoves = 0;
+    let lockBoard = false;
+
+    function initMemoryGame() {
+      const deck = [...MEMORY_PAIRS, ...MEMORY_PAIRS]
+        .sort(() => Math.random() - 0.5)
+        .map((type, index) => ({ id: index, type, matched: false }));
+
+      memoryCards = deck;
+      flippedIndices = [];
+      matchedPairs = 0;
+      memoryMoves = 0;
+      lockBoard = false;
+      document.getElementById('memory-moves').textContent = '0';
+
+      const board = document.getElementById('memory-board');
+      board.innerHTML = memoryCards.map((card, idx) => `
+        <div id="mem-card-${idx}" onclick="flipMemoryCard(${idx})" class="memory-card h-28 sm:h-32 cursor-pointer perspective-1000">
+          <div class="memory-card-inner relative w-full h-full">
+            <!-- Reverso de la carta -->
+            <div class="memory-front absolute inset-0 bg-gradient-to-br from-[#F7D84A] to-[#F6A6B2] rounded-2xl border-4 border-white shadow-sm flex flex-col items-center justify-center">
+              <span class="text-3xl">⭐</span>
+              <span class="font-display font-bold text-xs text-white mt-1">Kuko</span>
+            </div>
+            <!-- Frente con el personaje -->
+            <div class="memory-back absolute inset-0 bg-white rounded-2xl border-3 border-[#8ED13B] shadow-sm flex items-center justify-center p-2">
+              ${getCharacterSVG(card.type, 'w-20 h-20')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipMemoryCard(index) {
+      if (lockBoard) return;
+      if (flippedIndices.includes(index)) return;
+      if (memoryCards[index].matched) return;
+
+      const cardEl = document.getElementById(`mem-card-${index}`);
+      cardEl.classList.add('flipped');
+      flippedIndices.push(index);
+
+      if (flippedIndices.length === 2) {
+        memoryMoves++;
+        document.getElementById('memory-moves').textContent = memoryMoves;
+        const [firstIdx, secondIdx] = flippedIndices;
+
+        if (memoryCards[firstIdx].type === memoryCards[secondIdx].type) {
+          memoryCards[firstIdx].matched = true;
+          memoryCards[secondIdx].matched = true;
+          flippedIndices = [];
+          matchedPairs++;
+          showToast('¡Encontraste una pareja! 🎉', 'bg-[#68A321]');
+
+          if (matchedPairs === MEMORY_PAIRS.length) {
+            setTimeout(() => {
+              showToast('🏆 ¡Ganaste el Juego de Memoria de Kuko!', 'bg-[#E05A78]');
+            }, 400);
+          }
+        } else {
+          lockBoard = true;
+          setTimeout(() => {
+            document.getElementById(`mem-card-${firstIdx}`).classList.remove('flipped');
+            document.getElementById(`mem-card-${secondIdx}`).classList.remove('flipped');
+            flippedIndices = [];
+            lockBoard = false;
+          }, 900);
+        }
+      }
+    }
+
+    document.getElementById('restart-memory-btn').addEventListener('click', initMemoryGame);
+
+    /**
+     * =========================================================================
+     * PESTAÑAS DEL CUADERNO DIGITAL & IMPRESIÓN DE MUESTRA
+     * =========================================================================
+     */
+    const cuadernoTabs = [...document.querySelectorAll('.cuaderno-tab')];
+    cuadernoTabs.forEach(b => { b.dataset.base = b.classList.contains('active') ? b.className.replace('bg-[#C7926A] text-white shadow-bubbly', 'bg-amber-100 text-[#6D4730]') : b.className; });
+    cuadernoTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        cuadernoTabs.forEach(b => { b.className = b.dataset.base; });
+        btn.className = btn.dataset.base.split(' ').filter(k => !/^(hover:)?(bg|text)-(\[#|amber|sky|lime|rose)/.test(k)).join(' ') + ' bg-[#C7926A] text-white shadow-bubbly';
+
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.cuaderno-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('print-sample-btn').addEventListener('click', () => {
+      showToast('Preparando hoja de muestra para imprimir... 🖨️', 'bg-[#C7926A]');
+      setTimeout(() => window.print(), 400);
+    });
+
+    /**
+     * =========================================================================
+     * CHECKOUT / TIENDA MODAL
+     * =========================================================================
+     */
+    function openCheckoutModal(plan) {
+      const summaryEl = document.getElementById('checkout-summary');
+      if (plan === 'pdf') {
+        summaryEl.innerHTML = `
+          <p class="font-display font-bold text-lg text-[#563826]">Cuaderno de Actividades de Kuko (PDF Imprimible)</p>
+          <p class="text-xs font-semibold text-[#7A6355] mt-1">+60 hojas de colorear, vocales, matemáticas, inglés y francés.</p>
+          <p class="font-display font-bold text-2xl text-[#C7926A] mt-2">$149 MXN</p>
+        `;
+      } else {
+        summaryEl.innerHTML = `
+          <p class="font-display font-bold text-lg text-[#563826]">Pase Digital Completo + Cuaderno PDF</p>
+          <p class="text-xs font-semibold text-[#7A6355] mt-1">Acceso anual ilimitado a la plataforma para papás, audios, juegos y el cuaderno PDF.</p>
+          <p class="font-display font-bold text-2xl text-[#3D8ED6] mt-2">$249 MXN</p>
+        `;
+      }
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      closeModal('checkout-modal');
+      showToast('¡Gracias! Te enviamos los detalles de acceso a tu correo 💌', 'bg-[#68A321]');
+      this.reset();
+    });
+
+    /**
+     * =========================================================================
+     * INICIALIZACIÓN AL CARGAR LA PÁGINA
+     * =========================================================================
+     */
+    window.addEventListener('beforeprint', () => {
+      let area = document.getElementById('print-area');
+      if (!area) { area = document.createElement('div'); area.id = 'print-area'; document.body.appendChild(area); }
+      area.innerHTML = document.getElementById('coloring-sheet-preview').innerHTML;
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Inyectar imagen frontal de Kuko en el header
+      document.getElementById('nav-logo-icon').innerHTML = getCharacterImageHTML('kuko', 'h-10 w-auto');
+
+      // Inyectar protagonistas y tira de amigos en la escena Hero
+      renderHeroStage();
+
+      // Buscador de personajes en tiempo real
+      const searchInput = document.getElementById('character-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          characterSearchQuery = e.target.value;
+          renderCharacters();
+        });
+      }
+
+      // Menú móvil toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Renderizar todos los módulos dinámicos
+      renderVideos();
+      renderCharacters();
+      saveAndRenderTasks();
+      renderLanguageCards();
+      initMemoryGame();
+      initColoringGenerator();
+    });
+  </script>
+</body>
+</html>

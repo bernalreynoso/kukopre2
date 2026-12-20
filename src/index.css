@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #FFF9EF;
+  --color-cream-soft: #F7EFE2;
+  --color-cocoa: #563826;
+  --color-sky-kuko: #68B9E8;
+  --color-mint-kuko: #79C9A4;
+  --color-honey-kuko: #FFD166;
+  --color-coral-kuko: #F58B78;
+  --color-lavender-kuko: #B8A1E3;
+  --color-ink-kuko: #263B52;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF9EF;
+    color: #263B52;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFF9EF;
+    color: #263B52;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #68B9E8;
+  }
+}
+
+/* Soft storybook dot pattern used delicately on hero/map areas */
+.storybook-dots {
+  background-image: radial-gradient(rgba(86, 56, 38, 0.08) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Subtle tactile card elevation */
+.kuko-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #EFE4D2;
+  border-radius: 1.75rem;
+  box-shadow: 0 8px 24px -10px rgba(86, 56, 38, 0.12);
+}
+
+/* Gentle animations — strictly compositor properties */
+@keyframes kukoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kukoPop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes kukoPulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.55;
+  }
+}
+
+.animate-kuko-float {
+  animation: kukoFloat 4.2s ease-in-out infinite;
+}
+
+.animate-kuko-pop {
+  animation: kukoPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-kuko-highlight {
+  animation: kukoPulseRing 2.4s ease-in-out infinite;
+}
+
+/* Reduced motion support (both OS preference and in-app family setting) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles for Coloring Sheets and Completion Diploma */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1A2430 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

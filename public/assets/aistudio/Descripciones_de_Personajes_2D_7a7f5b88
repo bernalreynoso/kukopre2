@@ -1,0 +1,374 @@
+﻿Catálogo Completo de Fichas de Diseño 2D
+Guía técnica de especificaciones de arte y modelado 2D para la plantilla completa de 25 personajes.
+Tabla Resumen de Personajes
+
+
+
+
+
+
+N.º
+	Nombre
+	Altura
+	Colores Principales (Hexadecimal)
+	1
+	Kuko
+	0.55 m
+	#C7926A, #F7F1E1, #4A2E1B, #F5F0E1
+	2
+	Naty
+	1.00 m
+	#FAD5B8, #B88255, #F6A6B2, #F5E1B5, #FAF5EB
+	3
+	Naty (casa)
+	1.00 m
+	#FAD5B8, #F4B6A8, #42332B, #FAF7F0
+	4
+	Borreguito
+	0.55 m
+	#FCFBF5, #F8E5D2, #F5B8B8, #D98888, #4A2E1B
+	5
+	Capibara
+	0.50 m
+	#B97E49, #CFA071, #8E5B37, #4A2E1B
+	6
+	Changuito
+	0.55 m
+	#A66D46, #F6D8B4, #F7BD45, #4A2E1B
+	7
+	Conejito
+	0.55 m
+	#FFFFFF, #7CC4F2, #A8D8F8, #3D8ED6, #F2C94C, #4A2E1B
+	8
+	Delfín
+	0.55 m
+	#A9B8C7, #F2F6FA, #36414D
+	9
+	Dino
+	0.65 m
+	#2E86E5, #82C4F8, #1F5AA6, #E53935, #1B365D
+	10
+	Duende
+	0.55 m
+	#FAD5B8, #D93B3B, #4B9B48, #6E442A, #F2C94C
+	11
+	Elefantito
+	0.55 m
+	#B0B5BA, #FAF0B4, #FAF7E8, #F5B8B8, #4A2E1B
+	12
+	Erizo
+	0.50 m
+	#75C9B7, #EBE4D6, #4A2E1B
+	13
+	Gatito rosa
+	0.50 m
+	#FBC8D2, #F28CA2, #E56B85, #4A2E1B
+	14
+	Gatito verde
+	0.50 m
+	#A8D846, #C94CC9, #F9DDD8, #474B6B, #F9A8B8
+	15
+	Jimjim
+	0.55 m
+	#D4A16A, #F7EAD2, #A3D4EE, #F5D061, #4A2E1B
+	16
+	Leoncito
+	0.55 m
+	#F7C252, #FCE4A6, Melena Arcoíris, #7A4A2A
+	17
+	Lobo peluche
+	0.55 m
+	#A5ACB3, #F2F1EC, #E0DFDA, #4A2E1B
+	18
+	Manchitas
+	0.40 m
+	#FCFBF7, #3D3632, #4A2E1B
+	19
+	Monkeys
+	0.50 m
+	#9A7EC2, #FBE8B2, Rayas Multicolores, #4A2E1B
+	20
+	Papapo
+	0.55 m
+	#F9B8C8, #FCD3DD, #F28CA2, #E05A78, #FAF2F4, #4A2E1B
+	21
+	Perrito
+	0.55 m
+	#333333, #FFFFFF, #D93838, #F2B8A0, #222222
+	22
+	Pipis
+	0.45 m
+	#8ED13B, #FFFFFF, #424B54, #FFA726, #4A2E1B
+	23
+	Pipis bebé
+	0.35 m
+	#98D847, #FFFFFF, #424B54, #FFA726, #FF9E9E, #4A2E1B
+	24
+	Pipis mamá
+	0.65 m
+	#F6A8C1, #FFFFFF, #FFA726, #F48FB1, #4A2E1B
+	25
+	Unicornio blanco / Pony
+	0.48 m
+	#FFFFFF, #9B59B6, #C39BD3, #7D3C98, #F7D6E0, #4A2E1B
+	26
+	Sunbejita
+	0.45 m
+	#F7B58C, #FAF3E3, #8C5A2B, #F7D84A, #4A2E1B
+	27
+	Vaquita
+	0.45 m
+	#A6D4F2, #FAF5E6, #D9D2C5, #F7B5B5, #4A3525
+	28
+	Vaquita grande
+	0.65 m
+	#FAF7F0, #8C5A3C, #F2C6CE, #FAF3E8, #7A4B2A, #4A3525
+	29
+	Pony rosa mexicano
+	0.50 m
+	#E4007C, #F7C948, #29B6F6, #FFF0F5, #4A2E1B
+	30
+	Gatito gris persa
+	0.50 m
+	#7A777B, #9D999E, #8C583A, #3A332C, #F5A9B8
+	Fichas Técnicas de Personajes
+1. Kuko
+* Nombre y personalidad: Kuko, un conejito de peluche tierno, tranquilo y el gran protagonista curioso del grupo.
+* Altura aproximada: 0.55 m (un poco más de la mitad de un niño de 1 m).
+* Paleta de colores: Pelaje principal #C7926A; interior de orejas y hocico #F7F1E1; ojos y nariz #4A2E1B; pañal #F5F0E1; contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redondeada con mejillas ligeramente anchas; orejas largas, erguidas y ovaladas; ojos pequeños, redondos y oscuros; hocico ovalado color crema con nariz triangular pequeña y boca en forma de "w" invertida; cuerpo regordete tipo peluche; brazos cortos y redondeados; manos con tres dedos simples; piernas cortas y gruesas; pies anchos con dos líneas marcando los dedos; sin cola visible.
+* Ropa y accesorios: Pañal de tela color crema (#F5F0E1) en la cintura/cadera con pequeños pliegues marcados.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Es el único conejito café claro que usa un pañal crema.
+2. Naty
+* Nombre y personalidad: Naty, una niña alegre, cariñosa y aventurera que lidera los juegos con sus peluches.
+* Altura aproximada: 1.00 m (tamaño estándar de una niña pequeña).
+* Paleta de colores: Piel #FAD5B8; mejillas #F4B6A8; cabello #B88255; sombrero de paja #F5E1B5; cinta y moño del sombrero #F6A6B2; vestido y ligas del cabello #F6A6B2; puños del vestido y zapatos #FAF5EB; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda cubierta por su sombrero; orejas pequeñas redondeadas; cabello castaño claro con flequillo abierto y dos trenzas laterales; ojos redondos oscuros; nariz pequeña en curva; boca sonriente sencilla; cuerpo infantil estilizado; brazos y piernas proporcionados con zapatos cerrados.
+* Ropa y accesorios: Sombrero de paja color crema/arena (#F5E1B5) con cinta rosa pastel (#F6A6B2) y un moñito rosa en la parte trasera; vestido rosa pastel (#F6A6B2) de manga corta abombada con borde crema (#FAF5EB) y falda acampanada; dos ligas rosas (#F6A6B2) en las trenzas; zapatos tipo merceditas crema (#FAF5EB).
+* Locomoción: Anda en dos pies.
+* Rasgo distintivo: Su sombrero de paja con cinta y moño rosa, sus dos trenzas castañas y su vestido rosa pastel.
+3. Naty (casa)
+* Nombre y personalidad: Naty (versión de casa), una niña tranquila, cómoda y soñadora lista para pasar el día jugando en casa.
+* Altura aproximada: 1.00 m.
+* Paleta de colores: Piel #FAD5B8; mejillas #F4B6A8; cabello #42332B; ojos #4A2E1B; vestido, calcetas y zapatos #FAF7F0; contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda; orejas pequeñas; cabello castaño muy oscuro, lacio, con raya al medio y largo hasta los hombros; ojos redondos oscuros; nariz pequeña; boca sencilla; cuerpo infantil redondeado; piernas cortas con calcetas y zapatos planos.
+* Ropa y accesorios: Vestido blanco hueso (#FAF7F0) suelto de manga corta y cuello redondo tipo bebé; calcetas cortas y zapatos cerrados del mismo tono claro (#FAF7F0).
+* Locomoción: Anda en dos pies.
+* Rasgo distintivo: Su cabello oscuro suelto a la altura de los hombros y su vestido blanco de cuello redondo.
+4. Borreguito
+* Nombre y personalidad: Borreguito, una ovejita de peluche dulce, suavecita y un poco tímida.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Lana #FCFBF5; cara, manos, pies y exterior de orejas #F8E5D2; interior de orejas y mejillas #F5B8B8; nariz #D98888; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande rodeada por una nube de lana esponjosa con bordes ondulados; orejas pequeñas y caídas; cara ovalada crema; ojos pequeños; mejillas rosadas; nariz en "Y" invertida; cuerpo regordete cubierto de lana ondulada; brazos y piernas cortos; colita redonda y esponjosa.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Su silueta completamente ondulada tipo nube blanca y su pequeña cola esponjosa.
+5. Capibara
+* Nombre y personalidad: Capibara, un amiguito sereno, bonachón y relajado que siempre mantiene la calma.
+* Altura aproximada: 0.50 m.
+* Paleta de colores: Pelaje principal #B97E49; hocico e interior de orejas #CFA071; puntas de manos, pies y nariz #8E5B37; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y alargada hacia adelante con perfil chato característico; orejas muy pequeñas y redondas en la parte superior; ojos pequeños; hocico ancho y ovalado con nariz grande y achatada; cuerpo robusto y redondeado; brazos y piernas cortos con puntas oscuras; sin cola.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en dos patas (puede bajar a cuatro si la escena lo requiere).
+* Rasgo distintivo: Su hocico chato en el perfil, orejitas diminutas y puntas oscuras en manos y pies.
+6. Changuito
+* Nombre y personalidad: Changuito, un monito travieso, energético y siempre listo para hacer reír a los demás.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Pelaje principal y cola #A66D46; cara, interior de orejas, manos y pies #F6D8B4; sol en la pancita #F7BD45; ojos, nariz y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda con mechón puntiagudo en la coronilla; orejas redondas prominentes; antifaz facial color crema en forma de corazón; cuerpo redondeado; cola larga, delgada y enroscada en la punta.
+* Ropa y accesorios: Emblema de sol amarillo (#F7BD45) con rayos triangulares en el centro de la pancita.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: El sol amarillo en su pancita, su mechón en la cabeza y su cola larga enroscada.
+7. Conejito
+* Nombre y personalidad: Conejito, una conejita blanca entusiasta, trabajadora y siempre dispuesta a ayudar a sus amigos.
+* Altura aproximada: 0.55 m (un poco más de la mitad de un niño de 1 m).
+* Paleta de colores: Pelaje principal y cola #FFFFFF; interior de las orejas #7CC4F2 (azul celeste); mejillas #F7B6C2; nariz #E68A9E; playera interior #A8D8F8 (azul claro); overol #3D8ED6 (azul medio); dobladillo #89C2EB; botones #F2C94C; pestañas, ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda con bigotes finos a los lados; orejas largas y erguidas con interior azul celeste; ojos pequeños y oscuros con pestañas delicadas en las esquinas exteriores; nariz pequeña con boca en "w"; cuerpo regordete; brazos cortos blancos con mangas cortas de su playera; piernas cortas y pies anchos con líneas de dedos; colita redonda y esponjosa en la espalda.
+* Ropa y accesorios: Playera de manga corta azul claro (#A8D8F8) debajo de un overol azul (#3D8ED6) con bolsillo frontal, tirantes cruzados en la espalda, botones amarillos (#F2C94C) y dobladillos azul claro (#89C2EB).
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Es una conejita blanca con pestañas, interior de orejas azul celeste y una playera azul claro debajo de su overol azul con tirantes cruzados.
+8. Delfín
+* Nombre y personalidad: Delfín, un amiguito juguetón, ágil y muy sociable que adora deslizarse y dar saltos.
+* Altura aproximada: 0.55 m de largo.
+* Paleta de colores: Cuerpo y aletas #A9B8C7; panza y parte inferior del hocico #F2F6FA; ojos y contorno #36414D.
+* Partes del cuerpo: Cabeza redondeada con hocico corto y romo; sin orejas; cuerpo hidrodinámico y regordete; dos aletas pectorales redondeadas; aleta dorsal curva en el lomo; cola horizontal dividida en dos lóbulos.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Nada o flota en posición horizontal (puede pararse sobre la cola en escenas cómicas).
+* Rasgo distintivo: Único personaje marino con aleta dorsal, aletas laterales y cola de cetáceo.
+9. Dino
+* Nombre y personalidad: Dino, un dinosaurio azul amable, curioso y un poco grandulón que siempre protege a los más pequeños.
+* Altura aproximada: 0.65 m (casi dos tercios de un niño de 1 m, por su cuello largo).
+* Paleta de colores: Cuerpo principal #2E86E5; panza, pecho, parte inferior de cola y uñas #82C4F8; placas dorsales y manchas #1F5AA6; corazón en la pierna #E53935; ojos y contorno #1B365D.
+* Partes del cuerpo: Cabeza redondeada con hocico suave y dos orificios nasales; sin orejas; ojos redondos y oscuros; cuello largo y firme; cuerpo robusto con pequeñas manchas oscuras en el lomo; cuatro patas gruesas con tres uñitas claras en cada pie; cola gruesa que termina en punta; hilera de placas triangulares desde la cabeza hasta la cola.
+* Ropa y accesorios: No lleva ropa, pero tiene un pequeño corazón rojo (#E53935) en el costado superior de su pierna trasera.
+* Locomoción: Anda en cuatro patas.
+* Rasgo distintivo: Su cuello largo, su color azul brillante, la hilera de púas azul oscuro en toda su espalda y el corazón rojo en su pierna.
+10. Duende
+* Nombre y personalidad: Duende, un pequeño ayudante alegre, ingenioso y con mucho espíritu festivo.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Piel #FAD5B8; mejillas #F4B6A8; cabello #8C5A35; gorro y cuello #D93B3B; borde y pompón #FFFFFF; túnica y pantalón #4B9B48; cinturón y botas #6E442A; hebilla #F2C94C; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande con flequillo castaño; orejas largas y puntiagudas; cuerpo pequeño y compacto.
+* Ropa y accesorios: Gorro navideño rojo (#D93B3B) con franja y pompón blancos (#FFFFFF); túnica verde (#4B9B48) con cuello rojo en picos; cinturón café (#6E442A) con hebilla dorada (#F2C94C); pantalón verde y botas café.
+* Locomoción: Anda en dos pies.
+* Rasgo distintivo: Orejas puntiagudas y traje navideño rojo y verde con gorro de pompón.
+11. Elefantito
+* Nombre y personalidad: Elefantito, un elefante bebé tierno, noble y de gran corazón que nunca olvida a sus amigos.
+* Altura aproximada: 0.55 m (un poco más de la mitad de un niño de 1 m).
+* Paleta de colores: Cuerpo principal y cola #B0B5BA (gris cálido suave); interior de las orejas #FAF0B4; panza y uñas #FAF7E8; mejillas #F5B8B8; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda; orejas enormes y planas a los lados con interior amarillo pastel; ojos pequeños y oscuros con mejillas rosadas; trompa corta y curvada hacia un lado; boca sonriente debajo de la trompa; cuerpo regordete con panza ovalada color crema; brazos y piernas cortos con tres uñitas claras en manos y pies; colita corta y delgada con un pequeño mechón en la punta.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Su pelaje gris suave, sus grandes orejas con interior amarillo claro y su pequeña trompa curvada.
+12. Erizo
+* Nombre y personalidad: Erizo, un erizo de peluche tierno, musical y relajado que siempre calma a todos con sus melodías.
+* Altura aproximada: 0.50 m.
+* Paleta de colores: Púas esponjosas y nota musical #75C9B7; cara, panza, orejas, brazos y pies #EBE4D6; ojos, nariz y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza integrada a un cuerpo ovalado y regordete; orejas pequeñas y redondas; nariz triangular y sonrisa; espalda cubierta de púas suaves color menta turquesa con borde ondulado; sin cola visible.
+* Ropa y accesorios: Nota musical color menta (#75C9B7) con ondas de sonido bordada en el centro de la pancita.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Espalda cubierta de púas color menta turquesa y nota musical en la pancita.
+13. Gatito rosa
+* Nombre y personalidad: Gatito rosa, una gatita cariñosa, dulce y juguetona que adora dar abrazos.
+* Altura aproximada: 0.50 m.
+* Paleta de colores: Pelaje principal y cola #FBC8D2; interior de orejas y nariz #F28CA2; corazón en el pecho #E56B85; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda con bigotes finos; orejas triangulares puntiagudas; cuerpo regordete; cola delgada y curva hacia arriba.
+* Ropa y accesorios: Pequeño corazón rosa oscuro (#E56B85) en el centro del pecho.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Pelaje rosa pastel y corazón en el centro del pecho.
+14. Gatito verde
+* Nombre y personalidad: Gatito verde, un gatito travieso, expresivo y muy ocurrente que siempre sorprende al grupo.
+* Altura aproximada: 0.50 m.
+* Paleta de colores: Pelaje principal #A8D846; interior de orejas #C94CC9; hocico #F9DDD8; nariz #E66C8A; banda inferior #474B6B; cola esponjosa #F9A8B8 (punta #FCE0E6); ojos y contorno #3A3326.
+* Partes del cuerpo: Cabeza grande y redonda con mechones en mejillas; orejas triangulares con interior fucsia; ojos grandes; hocico ovalado claro; cola gruesa, esponjosa y erguida color rosa pastel.
+* Ropa y accesorios: Franja o calzoncito azul grisáceo oscuro (#474B6B) en la parte baja del cuerpo.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Pelaje verde limón, interior de orejas morado fucsia y cola esponjosa rosa.
+15. Jimjim
+* Nombre y personalidad: Jimjim, un osito de peluche tierno, tranquilo y abrigado que siempre está listo para acompañar a sus amigos.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Pelaje del osito #D4A16A; hocico e interior de orejas de capucha #F7EAD2; mameluco #A3D4EE; colita #E6F3FA; medallón #F5D061; ojos, nariz y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda de osito cubierta por la capucha; hocico ovalado color crema con nariz ovalada café; cuerpo regordete cubierto por el mameluco; manitas y patitas café claro; colita redonda y esponjosa en el traje.
+* Ropa y accesorios: Mameluco completo azul cielo (#A3D4EE) con capucha de orejas de osito y medallón circular amarillo (#F5D061) en el cuello.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Osito café claro vestido con mameluco azul cielo con capucha de orejas y medallón amarillo.
+16. Leoncito
+* Nombre y personalidad: Leoncito, un león alegre, valiente y lleno de color que anima a todos con su energía.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Pelaje principal #F7C252; hocico y panza #FCE4A6; melena arcoíris: rojo #E84A4A, naranja #F28C38, amarillo #F7DC4F, verde #59B356, azul #4292D6, morado #8B5CB8, rosa #E86CA8; nariz y punta de cola #7A4A2A; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande rodeada por melena esponjosa de pétalos redondeados; orejas pequeñas redondas; bigotes cortos; cuerpo regordete con panza ovalada clara; cola delgada con mechón café.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Gran melena con todos los colores del arcoíris alrededor de la cara.
+17. Lobo peluche
+* Nombre y personalidad: Lobo peluche, un lobito noble, protector y abrazable que siempre cuida de sus amigos.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Pelaje principal #A5ACB3; melena, hocico, panza, puntas de manos, pies y cola #F2F1EC; interior de orejas #E0DFDA; ojos, nariz y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande rodeada por melena blanca esponjosa; orejas triangulares erguidas; cuerpo regordete con panza blanca; cola esponjosa gris con punta blanca.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Gran melena blanca esponjosa que enmarca su rostro gris y orejas puntiagudas.
+18. Manchitas
+* Nombre y personalidad: Manchitas, un cachorrito dálmata juguetón, curioso y lleno de energía que siempre corre de un lado a otro.
+* Altura aproximada: 0.40 m.
+* Paleta de colores: Pelaje principal #FCFBF7; orejas y manchas #3D3632; ojos, nariz y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redonda con mancha oscura en la frente; orejas medianas, caídas y oscuras; cuerpo compacto de cachorro con manchas oscuras repartidas; cuatro patas cortas; cola corta y curva hacia arriba.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en cuatro patas.
+* Rasgo distintivo: Único perrito blanco con manchas negras tipo dálmata que camina en cuatro patas.
+19. Monkeys
+* Nombre y personalidad: Monkeys, un monito sonaja morado, alegre y musical que siempre marca el ritmo del grupo.
+* Altura aproximada: 0.50 m.
+* Paleta de colores: Cabeza y cuerpo cilíndrico #9A7EC2; antifaz facial #FBE8B2; oreja izquierda y parche del pecho con rayas horizontales rojo #E05245, amarillo #F5C74C, azul #4AA3D1 y verde #67B868; oreja derecha azul #4AA3D1 y verde #7AC96B; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza redonda morada con antifaz color crema en forma de corazón; orejas redondas con estampados distintos; cuerpo alargado, recto y cilíndrico tipo peluche sonaja; sin brazos, piernas ni cola.
+* Ropa y accesorios: Parche ovalado con rayas horizontales multicolores en la parte superior del pecho.
+* Locomoción: Se desplaza dando saltitos en posición vertical sobre su base redondeada.
+* Rasgo distintivo: Cuerpo cilíndrico morado sin extremidades, orejas con estampados diferentes y pecho a rayas de colores.
+20. Papapo
+* Nombre y personalidad: Papapo, un hipopótamo de peluche rosita, bonachón, cariñoso y muy tranquilo que siempre da los mejores consejos.
+* Altura aproximada: 0.55 m (un poco más de la mitad de un niño de 1 m).
+* Paleta de colores: Cuerpo principal #F9B8C8; hocico ancho #FCD3DD; interior de las orejas #F28CA2; corazón en el pecho #E05A78; uñas #FAF2F4; ojos, fosas nasales y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redondeada con orejitas pequeñas y redondas en la parte superior; ojos pequeños y oscuros; hocico ancho, redondeado y prominente con dos fosas nasales curvas y sonrisa amplia; cuerpo regordete rosita; brazos y piernas cortos con tres uñitas claras en manos y pies; colita corta y puntiaguda de hipopótamo en la espalda.
+* Ropa y accesorios: No lleva ropa, pero tiene un pequeño corazón rosa intenso (#E05A78) en el lado izquierdo del pecho.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Es un hipopótamo rosa pastel con hocico ancho y redondeado y un corazón en el pecho.
+21. Perrito
+* Nombre y personalidad: Perrito, un perrito blanco y negro leal, valiente y de gran corazón que siempre apoya a los suyos.
+* Altura aproximada: 0.55 m.
+* Paleta de colores: Pelaje principal #333333; franja central de cabeza, hocico, orejas y pies #FFFFFF; corazón del pecho #D93838; flecha #F2B8A0; ojos, nariz y contorno #222222.
+* Partes del cuerpo: Cabeza grande dividida por una franja blanca central; orejas caídas blancas por dentro y oscuras por detrás; ojos redondos con aro blanco; hocico grande blanco; cuerpo regordete negro con patitas blancas; colita corta negra.
+* Ropa y accesorios: Emblema de corazón rojo (#D93838) atravesado por una flecha (#F2B8A0) en el centro del pecho.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Cuerpo negro con franja blanca en la cara, ojos con aro blanco y corazón rojo con flecha en el pecho.
+22. Pipis
+* Nombre y personalidad: Pipis, un pingüinito tierno, curioso y alegre que siempre lleva puesta su sudadera verde con capucha.
+* Altura aproximada: 0.45 m (casi la mitad de un niño de 1 m).
+* Paleta de colores: Sudadera con capucha #8ED13B; rostro y pancita ovalada #FFFFFF; frente/cabeza bajo la capucha #424B54; pico y patas #FFA726; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza redonda de pingüino cubierta por la capucha verde con orejitas/crestas redondeadas arriba; rostro blanco con entrada gris oscuro en la frente; ojos oscuros redondos; piquito triangular naranja; cuerpo regordete con panza ovalada blanca; alitas/mangas verdes; patitas palmeadas naranja; pequeña colita verde en la espalda.
+* Ropa y accesorios: Sudadera completa color verde limón (#8ED13B) con capucha de orejitas.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Pingüinito con sudadera verde limón con capucha y panza blanca ovalada.
+23. Pipis bebé
+* Nombre y personalidad: Pipis bebé, el hermanito menor de Pipis, un pingüinito bebé chiquito, travieso y mimoso con sudadera verde.
+* Altura aproximada: 0.35 m (más pequeño que Pipis).
+* Paleta de colores: Sudadera con capucha #98D847; rostro y pancita ovalada #FFFFFF; frente bajo la capucha #424B54; pico y patas #FFA726; mejillas #FF9E9E; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande de bebé cubierta por la capucha verde con orejitas redondas; ojos grandes y tiernos con mejillas rosadas; piquito pequeño naranja; cuerpo muy regordete y bajito con panza blanca; alitas cortas con puños marcados; patitas palmeadas naranja; colita corta verde.
+* Ropa y accesorios: Sudadera completa verde limón (#98D847) con capucha de orejitas redondas.
+* Locomoción: Anda en dos patas con pasitos cortos de bebé.
+* Rasgo distintivo: Su tamaño más pequeñito y regordete que Pipis, sus mejillas rosadas y su sudadera verde con capucha de orejitas redondas.
+24. Pipis mamá
+* Nombre y personalidad: Pipis mamá, la mamá pingüina dulce, protectora y paciente que cuida con cariño a sus pingüinitos.
+* Altura aproximada: 0.65 m (más alta que Pipis y Pipis bebé).
+* Paleta de colores: Plumaje y capucha rosa pastel #F6A8C1; rostro y panza ovalada #FFFFFF; pico y patas #FFA726; mejillas #F48FB1; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza redondeada de pingüina color rosa pastel; ojos dulces con pestañas y mejillas rosadas; pico triangular naranja; cuerpo alto y regordete con panza ovalada blanca; aletas rosas con interior blanco; patitas palmeadas naranja; pequeña colita rosa en la espalda.
+* Ropa y accesorios: Plumaje/traje rosa pastel (#F6A8C1) con panza blanca.
+* Locomoción: Anda en dos patas de manera calmada y maternal.
+* Rasgo distintivo: Es una pingüina más alta de color rosa pastel con panza blanca y pestañas dulces.
+25. Unicornio blanco (Pony)
+* Nombre y personalidad: Unicornio blanco, un pony unicornio de peluche tierno, mágico y juguetón con crin y patitas moradas.
+* Altura aproximada: 0.48 m (pequeño, ideal para abrazar).
+* Paleta de colores: Pelaje principal #FFFFFF (blanco puro); crin, cola y cuerno #9B59B6 y #C39BD3 (morado); pezuñas/patitas #7D3C98 (morado intenso); hocico e interior de orejas #F7D6E0; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redondeada con orejas pequeñas erguidas; cuerno espiral morado en el centro de la frente; ojos oscuros redondos y tiernos; hocico redondeado con fosas nasales punteadas y boca sonriente; crin ondulada morada que cae sobre la frente y el cuello; cuerpo regordete blanco de cuatro patas cortas con patitas/pezuñas moradas; cola tupida y ondulada de color morado.
+* Ropa y accesorios: Ninguno.
+* Locomoción: Anda en cuatro patas, trotando y galopando con gracia.
+* Rasgo distintivo: Su pelaje completamente blanco contrastando con su cuerno, crin, cola y patitas moradas.
+26. Sunbejita
+* Nombre y personalidad: Sunbejita, una muñequita abejita-flor de peluche dulce, luminosa y muy cariñosa.
+* Altura aproximada: 0.45 m (casi la mitad de un niño de 1 m).
+* Paleta de colores: Capucha de pétalos de flor #F7B58C (durazno suave); rostro, brazos y piernas #FAF3E3 (crema claro); flequillo/gorrito interior y antenas #8C5A2B (café cálido); franjas del cuerpo #F7D84A (amarillo) y #8C5A2B (café); nariz #E88DA1; alitas #FFFFFF con contorno #4A2E1B.
+* Partes del cuerpo: Cabeza redonda de muñequita enmarcada por una capucha esponjosa con forma de pétalos de flor color durazno; flequillo café en pico sobre la frente; dos antenas cortas café con puntas redondas en lo alto de la capucha; ojos pequeños y oscuros con mejillas rosadas; nariz redonda rosa y sonrisa dulce; cuerpo regordete de abejita con franjas horizontales amarillas y café; brazos y piernas cortos color crema; dos alitas translúcidas redondeadas en la espalda.
+* Ropa y accesorios: Capucha de flor color durazno (#F7B58C) con antenas integradas y traje de cuerpo de abejita a rayas amarillas (#F7D84A) y café (#8C5A2B).
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Su capucha de pétalos color durazno con antenitas, su carita de muñeca y su cuerpo rayado de abejita.
+27. Vaquita
+* Nombre y personalidad: Vaquita, una vaquita de peluche pequeñita, tierna y juguetona con mameluco azul celeste, cuernitos y hocico blanco.
+* Altura aproximada: 0.45 m (un poco menos de la mitad de un niño de 1 m).
+* Paleta de colores: Mameluco azul celeste #A6D4F2; hocico blanco, rostro, panza, puntas de manos y pies #FAF5E6; cuernos e interior de orejas #D9D2C5; mejillas #F7B5B5; ojos, fosas nasales y contorno #4A3525.
+* Partes del cuerpo: Cabeza redonda dentro de la capucha con dos pequeños cuernos grises/crema y dos orejitas azules a los lados; ojos oscuros redondos y mejillas rosadas; hocico ovalado blanco con dos fosas nasales y sonrisa; cuerpo regordete con mancha ovalada clara en el pecho/panza; brazos y piernas cortos con puntas claras; colita corta azul con mechón en la punta.
+* Ropa y accesorios: Mameluco completo azul celeste (#A6D4F2) con capucha de vaquita y cuernos.
+* Locomoción: Anda en dos patas (puede gatear o correr en cuatro patas).
+* Rasgo distintivo: Su mameluco azul celeste con cuernitos y orejas de vaquita y su hocico blanco.
+28. Vaquita grande
+* Nombre y personalidad: Vaquita grande, una vaquita blanca amable, tranquila y protectora con manchitas cafés.
+* Altura aproximada: 0.65 m (casi dos tercios de un niño de 1 m).
+* Paleta de colores: Pelaje principal blanco #FAF7F0; manchas cafés #8C5A3C; hocico e interior de orejas #F2C6CE; panza y cuernos #FAF3E8; pezuñas y puntas #7A4B2A; ojos, fosas nasales y contorno #4A3525.
+* Partes del cuerpo: Cabeza grande y redondeada con dos pequeños cuernos claros y orejas caídas/extendidas a los lados; ojos grandes y dulces; hocico ancho y redondeado con fosas nasales y sonrisa; cuerpo regordete con mancha clara en la panza y manchas cafés en cabeza, lomo, costados y patas; brazos y piernas cortos con pezuñas cafés; cola delgada blanca con mechón café en la punta.
+* Ropa y accesorios: Ninguno (manchas naturales cafés en su pelaje blanco).
+* Locomoción: Anda en dos patas con postura erguida y tranquila.
+* Rasgo distintivo: Su pelaje blanco con manchas cafés, su mayor estatura frente a Vaquita y su franja clara en la frente.
+29. Pony rosa mexicano
+* Nombre y personalidad: Pony rosa mexicano, un pony unicornio de peluche vibrante, entusiasta, alegre y lleno de vitalidad festiva.
+* Altura aproximada: 0.50 m (la mitad de un niño de 1 m).
+* Paleta de colores: Pelaje vibrante rosa mexicano #E4007C; crin y cola: rosa mexicano #E4007C, amarillo cálido #F7C948 y turquesa #29B6F6; cuerno espiral #F7C948 y #F48FB1; hocico #F5A3C7; cascos y estrella en el lomo #F48FB1 y #F7C948; ojos y contorno #4A2E1B.
+* Partes del cuerpo: Cabeza grande y redondeada con orejas pequeñas erguidas; cuerno espiral dorado en el centro de la frente; ojos grandes y oscuros con brillo; hocico redondeado con fosas nasales y sonrisa suave; crin ondulada multicolor sobre la frente y cuello; cuerpo compacto de cuatro patas cortas con cascos y una estrellita en el costado/lomo; cola ondulada multicolor.
+* Ropa y accesorios: Ninguno (lleva su estrellita decorativa en el lomo).
+* Locomoción: Anda en cuatro patas, dando saltitos y correteando con energía.
+* Rasgo distintivo: Su intenso color rosa mexicano, su cuerno espiral en la frente y su crin y cola onduladas en amarillo, turquesa y rosa.
+30. Gatito gris persa
+* Nombre y personalidad: Gatito gris persa, un gatito persa de peluche gris esponjoso, tranquilo, cariñoso y observador que acompaña sus aventuras con aire dulce y pachón.
+* Altura aproximada: 0.50 m (la mitad de un niño de 1 m).
+* Paleta de colores: Pelaje principal gris persa #7A777B; hocico e interior de orejas #9D999E; medallón/etiqueta tipo piel #8C583A; mejillas #F5A9B8; ojos, nariz, bigotes y contorno #3A332C.
+* Partes del cuerpo: Cabeza grande y redondeada con pelaje esponjoso y mechones despeinados en mejillas y coronilla; orejas pequeñas y redondeadas integradas al pelaje; ojos oscuros redondos; hocico corto y ancho gris claro con nariz pequeña oscura, bigotes finos y boca en "w" invertida; cuerpo regordete y peludo; brazos y piernas cortos con patitas marcadas; cola esponjosa y curva en la espalda.
+* Ropa y accesorios: Pequeña placa o medallón ovalado color café tipo piel (#8C583A) colgando al frente.
+* Locomoción: Anda en dos patas.
+* Rasgo distintivo: Su pelaje gris persa esponjoso y despeinado, su hocico gris claro con bigotes y su placa café al frente.
